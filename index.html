@@ -55,7 +55,7 @@ ul,ol{padding-left:1.25em}
 .countdown-pill{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:500}
 h1{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-wrap:balance;margin-top:3px}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
-select,input[type=text],input[type=date],textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-height:42px;max-width:100%}
+select,input[type=text],input[type=password],input[type=date],textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-height:42px;max-width:100%}
 textarea{width:100%;min-height:74px;resize:vertical;line-height:1.4}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
 .tabs::-webkit-scrollbar{display:none}
@@ -435,7 +435,26 @@ details ul{padding:0 0 14px 3.6em;display:flex;flex-direction:column;gap:4px;fon
 
       <div class="card">
         <div class="prose">
-          <h2>Progress saving and transfer</h2>
+          <h2>Cloud sync across devices</h2>
+          <p class="note" id="s-cloud-status">Connect once with your private sync key to save and sync progress automatically across your Mac and phones. Each person's progress is stored separately so you never overwrite each other.</p>
+        </div>
+        <label class="field" for="s-cloud-key">
+          <span>Private sync key</span>
+          <input type="password" id="s-cloud-key" autocomplete="off" placeholder="Paste your private sync key">
+        </label>
+        <div class="actions">
+          <button class="btn primary sm" id="s-cloud-connect">Connect</button>
+          <button class="btn quiet sm" id="s-cloud-sync">Sync now</button>
+          <button class="btn quiet sm" id="s-cloud-link0">Copy link (Person 1)</button>
+          <button class="btn quiet sm" id="s-cloud-link1">Copy link (Person 2)</button>
+          <button class="btn quiet sm" id="s-cloud-disconnect">Disconnect</button>
+        </div>
+        <p class="note" id="s-cloud-msg" hidden></p>
+      </div>
+
+      <div class="card">
+        <div class="prose">
+          <h2>Backup and reset</h2>
           <p class="note" id="s-storage-desc"></p>
         </div>
         <div class="actions">
@@ -490,6 +509,8 @@ const LOCAL_LABEL = {
 };
 const KEY = 'citizenship-trainer-v2';
 const LEGACY_KEY = 'citizenship-trainer-v1';
+const CLOUD_KEY_STORAGE = 'citizenship-sync-key';
+const CLOUD_URL = 'https://civics-2025-sync.fabianbresan.workers.dev';
 const READY_TARGET = 115; // 90% of 128
 const MOCK_STREAK_TARGET = 3;
 
@@ -504,13 +525,15 @@ function person(name, interviewDate){
     interviewDate: interviewDate || '',
     box: {},
     hist: [],
-    stats: {answered: 0, correct: 0, lastActive: ''}
+    stats: {answered: 0, correct: 0, lastActive: ''},
+    updatedAt: 0
   };
 }
 function defaults(){
   return {
     v: 2,
     updatedAt: 0,
+    sharedUpdatedAt: 0,
     who: 0,
     people: [person('Person 1', ''), person('Person 2', '')],
     local: clone(LOCAL_DEFAULT),
@@ -519,12 +542,23 @@ function defaults(){
     opt: {speak: false, rate: 1, voice: '', pause: 5, order: 'weak', theme: 'auto'}
   };
 }
+function normalizeProfile(p, fallback, fallbackTs){
+  const box = (p && p.box && typeof p.box === 'object') ? p.box : {};
+  const hist = (p && Array.isArray(p.hist)) ? p.hist.slice(0, 25) : [];
+  const stats = Object.assign({answered: 0, correct: 0, lastActive: ''}, (p && p.stats) || {});
+  const name = (p && p.name) ? String(p.name) : fallback.name;
+  const interviewDate = (p && typeof p.interviewDate === 'string') ? p.interviewDate : fallback.interviewDate;
+  const hasReal = Object.keys(box).length > 0 || hist.length > 0 || (stats.answered || 0) > 0 || (name !== 'Person 1' && name !== 'Person 2') || Boolean(interviewDate);
+  const ts = (p && typeof p.updatedAt === 'number' && p.updatedAt > 0) ? p.updatedAt : (hasReal ? (fallbackTs || Date.now()) : 0);
+  return {name, interviewDate, box, hist, stats, updatedAt: ts};
+}
 function normalizeState(raw){
   const D = defaults();
   if(!raw || typeof raw !== 'object') return D;
   const out = Object.assign(D, raw);
   out.v = 2;
   out.updatedAt = Number(raw.updatedAt) || 0;
+  out.sharedUpdatedAt = Number(raw.sharedUpdatedAt) || 0;
   out.opt = Object.assign(defaults().opt, raw.opt || {});
   out.local = Object.assign(clone(LOCAL_DEFAULT), raw.local || {});
   if(raw.v === 1){
@@ -535,13 +569,7 @@ function normalizeState(raw){
     out.speakerOk = false;
   }
   if(!Array.isArray(out.people) || out.people.length !== 2) out.people = defaults().people;
-  out.people = out.people.map((p, i) => ({
-    name: (p && p.name) ? String(p.name) : defaults().people[i].name,
-    interviewDate: (p && typeof p.interviewDate === 'string') ? p.interviewDate : defaults().people[i].interviewDate,
-    box: (p && p.box && typeof p.box === 'object') ? p.box : {},
-    hist: (p && Array.isArray(p.hist)) ? p.hist.slice(0, 25) : [],
-    stats: Object.assign({answered: 0, correct: 0, lastActive: ''}, (p && p.stats) || {})
-  }));
+  out.people = out.people.map((p, i) => normalizeProfile(p, defaults().people[i], out.updatedAt));
   if(out.who !== 0 && out.who !== 1) out.who = 0;
   return out;
 }
@@ -549,6 +577,55 @@ function normalizeState(raw){
 let S = defaults();
 let serverMode = false;
 let saveTimer = null;
+let cloudKey = '';
+let cloudTimer = null;
+let cloudLastPull = 0;
+let cloudState = 'off'; // off | ok | syncing | offline | err
+const dirty = {p0: false, p1: false, shared: false};
+
+function loadCloudKey(){
+  try{ return (localStorage.getItem(CLOUD_KEY_STORAGE) || '').trim(); }catch(e){ return ''; }
+}
+function setCloudKey(k){
+  cloudKey = String(k || '').trim();
+  try{
+    if(cloudKey) localStorage.setItem(CLOUD_KEY_STORAGE, cloudKey);
+    else localStorage.removeItem(CLOUD_KEY_STORAGE);
+  }catch(e){}
+}
+function hasProfileData(p){
+  if(!p) return false;
+  return Object.keys(p.box || {}).length > 0 || (p.hist || []).length > 0 || ((p.stats && p.stats.answered) || 0) > 0 || (p.name && p.name !== 'Person 1' && p.name !== 'Person 2') || Boolean(p.interviewDate);
+}
+function mergeProfiles(loc, rem){
+  const mergedBox = Object.assign({}, rem.box || {});
+  const lBox = loc.box || {};
+  Object.keys(lBox).forEach(k => {
+    const lv = lBox[k], rv = mergedBox[k];
+    if(rv === undefined) mergedBox[k] = lv;
+    else mergedBox[k] = (loc.updatedAt >= rem.updatedAt) ? lv : rv;
+  });
+  const seenH = new Set();
+  const mergedHist = [];
+  (loc.hist || []).concat(rem.hist || []).forEach(h => {
+    const sig = h.d + '|' + h.ok + '|' + h.bad;
+    if(!seenH.has(sig)){ seenH.add(sig); mergedHist.push(h); }
+  });
+  mergedHist.sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  const newer = (loc.updatedAt >= rem.updatedAt) ? loc : rem;
+  return {
+    name: newer.name,
+    interviewDate: newer.interviewDate || (newer === loc ? rem.interviewDate : loc.interviewDate) || '',
+    box: mergedBox,
+    hist: mergedHist.slice(0, 25),
+    stats: {
+      answered: Math.max((loc.stats && loc.stats.answered) || 0, (rem.stats && rem.stats.answered) || 0),
+      correct: Math.max((loc.stats && loc.stats.correct) || 0, (rem.stats && rem.stats.correct) || 0),
+      lastActive: [loc.stats && loc.stats.lastActive, rem.stats && rem.stats.lastActive].filter(Boolean).sort().pop() || ''
+    },
+    updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0) + 1
+  };
+}
 
 function setSaveBadge(mode, text){
   const pill = $('#save-pill');
@@ -580,38 +657,259 @@ async function pushToServer(){
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(S)
     });
-    if(res.ok){
+    if(res.ok && !cloudKey){
       setSaveBadge('ok', 'Saved to disk ' + timeHM());
-    } else {
-      setSaveBadge('warn', 'Saved in browser');
+    }
+  }catch(e){}
+}
+async function pushOneCloudProfile(idx, keepalive){
+  const p = S.people[idx];
+  const res = await fetch(CLOUD_URL + '/api/profile/' + idx, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cloudKey},
+    body: JSON.stringify(p),
+    keepalive: Boolean(keepalive)
+  });
+  if(res.status === 401){
+    cloudState = 'err';
+    setSaveBadge('err', 'Sync key invalid');
+    updateCloudUI('Sync key rejected by server. Check your key under Settings.');
+    return false;
+  }
+  if(res.status === 409){
+    const body = await res.json();
+    if(body && body.current){
+      S.people[idx] = mergeProfiles(p, normalizeProfile(body.current, defaults().people[idx], body.current.updatedAt));
+      saveLocalStorage();
+      const retry = await fetch(CLOUD_URL + '/api/profile/' + idx, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cloudKey},
+        body: JSON.stringify(S.people[idx]),
+        keepalive: Boolean(keepalive)
+      });
+      if(retry.ok){
+        renderProfile(); renderProgress();
+        if(activeTab === 'mastery') renderMastery();
+        return true;
+      }
+    }
+    return false;
+  }
+  return res.ok;
+}
+async function pushCloudShared(keepalive){
+  const payload = {local: S.local, repOk: S.repOk, speakerOk: S.speakerOk, updatedAt: S.sharedUpdatedAt};
+  const res = await fetch(CLOUD_URL + '/api/shared', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cloudKey},
+    body: JSON.stringify(payload),
+    keepalive: Boolean(keepalive)
+  });
+  if(res.status === 409){
+    const body = await res.json();
+    if(body && body.current){
+      S.local = Object.assign(clone(LOCAL_DEFAULT), body.current.local || {});
+      S.repOk = Boolean(body.current.repOk);
+      S.speakerOk = Boolean(body.current.speakerOk);
+      S.sharedUpdatedAt = Number(body.current.updatedAt) || S.sharedUpdatedAt;
+      saveLocalStorage();
+      renderLocalSummary();
+      return true;
+    }
+  }
+  return res.ok;
+}
+async function pushCloudDirty(keepalive){
+  if(!cloudKey || (!dirty.p0 && !dirty.p1 && !dirty.shared)) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = null;
+  cloudState = 'syncing';
+  if(!keepalive) setSaveBadge('ok', 'Syncing...');
+  try{
+    let ok = true;
+    if(dirty.p0){ const r = await pushOneCloudProfile(0, keepalive); if(r) dirty.p0 = false; else ok = false; }
+    if(dirty.p1){ const r = await pushOneCloudProfile(1, keepalive); if(r) dirty.p1 = false; else ok = false; }
+    if(dirty.shared){ const r = await pushCloudShared(keepalive); if(r) dirty.shared = false; else ok = false; }
+    if(ok){
+      cloudState = 'ok';
+      setSaveBadge('ok', 'Cloud synced ' + timeHM());
+      updateCloudUI('');
+    } else if(cloudState !== 'err'){
+      cloudState = 'offline';
+      setSaveBadge('warn', 'Saved locally');
     }
   }catch(e){
-    setSaveBadge('warn', 'Saved in browser');
+    cloudState = 'offline';
+    setSaveBadge('warn', 'Saved locally (offline)');
   }
 }
-function save(){
-  S.updatedAt = Date.now();
+async function syncWithCloud(manual){
+  if(!cloudKey) return;
+  cloudLastPull = Date.now();
+  setSaveBadge('ok', 'Syncing...');
+  try{
+    const res = await fetch(CLOUD_URL + '/api/state', {
+      headers: {'Authorization': 'Bearer ' + cloudKey},
+      cache: 'no-store'
+    });
+    if(res.status === 401){
+      cloudState = 'err';
+      setSaveBadge('err', 'Sync key invalid');
+      updateCloudUI('Invalid sync key. Double-check the key and try again.');
+      return;
+    }
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    let uiChanged = false;
+    let activeChanged = false;
+    const profs = (data && data.profiles) || {};
+
+    [0, 1].forEach(idx => {
+      const remRaw = profs[String(idx)];
+      const loc = S.people[idx];
+      const rem = remRaw ? normalizeProfile(remRaw, defaults().people[idx], remRaw.updatedAt) : null;
+      if(rem && !hasProfileData(loc)){
+        S.people[idx] = rem;
+        uiChanged = true;
+        if(idx === S.who) activeChanged = true;
+      } else if(!rem && hasProfileData(loc)){
+        if(!loc.updatedAt) loc.updatedAt = Date.now();
+        dirty['p' + idx] = true;
+      } else if(rem && hasProfileData(loc)){
+        if((rem.updatedAt || 0) > (loc.updatedAt || 0)){
+          S.people[idx] = rem;
+          uiChanged = true;
+          if(idx === S.who) activeChanged = true;
+        } else if((loc.updatedAt || 0) > (rem.updatedAt || 0)){
+          dirty['p' + idx] = true;
+        }
+      }
+    });
+
+    if(data && data.shared && typeof data.shared.updatedAt === 'number'){
+      if(data.shared.updatedAt > (S.sharedUpdatedAt || 0)){
+        S.local = Object.assign(clone(LOCAL_DEFAULT), data.shared.local || {});
+        S.repOk = Boolean(data.shared.repOk);
+        S.speakerOk = Boolean(data.shared.speakerOk);
+        S.sharedUpdatedAt = data.shared.updatedAt;
+        uiChanged = true;
+      } else if((S.sharedUpdatedAt || 0) > data.shared.updatedAt){
+        dirty.shared = true;
+      }
+    } else if(S.sharedUpdatedAt > 0){
+      dirty.shared = true;
+    }
+
+    if(uiChanged){
+      saveLocalStorage();
+      renderProfile(); renderProgress(); renderLocalSummary();
+      if(activeTab === 'mastery') renderMastery();
+      if(activeTab === 'browse') renderBrowse();
+      if(activeTab === 'settings') renderSettings();
+      if(activeChanged && !shown) renderDrill();
+    }
+
+    if(dirty.p0 || dirty.p1 || dirty.shared){
+      await pushCloudDirty(false);
+    } else {
+      cloudState = 'ok';
+      setSaveBadge('ok', 'Cloud synced ' + timeHM());
+      updateCloudUI(manual ? 'Synced with cloud at ' + timeHM() + '.' : '');
+    }
+    updateStorageDescription();
+  }catch(e){
+    cloudState = 'offline';
+    setSaveBadge('warn', 'Saved locally (offline)');
+    if(manual) updateCloudUI('Could not reach cloud sync right now. Progress is safely saved in this browser.');
+  }
+}
+function updateCloudUI(msg){
+  const st = $('#s-cloud-status');
+  const inp = $('#s-cloud-key');
+  const m = $('#s-cloud-msg');
+  const l0 = $('#s-cloud-link0');
+  const l1 = $('#s-cloud-link1');
+  if(l0) l0.textContent = 'Copy link (' + S.people[0].name + ')';
+  if(l1) l1.textContent = 'Copy link (' + S.people[1].name + ')';
+  if(inp && document.activeElement !== inp) inp.value = cloudKey;
+  if(st){
+    if(cloudKey && cloudState === 'ok') st.textContent = 'Connected: progress syncs automatically across every device using this key.';
+    else if(cloudKey && cloudState === 'err') st.textContent = 'Sync key rejected. Paste a valid key and click Connect.';
+    else if(cloudKey) st.textContent = 'Sync key saved. Will sync automatically whenever online.';
+    else st.textContent = 'Not connected yet. Enter your private sync key once (or open your setup link) to sync progress automatically across Mac and phones.';
+  }
+  if(m && msg !== undefined){
+    if(msg){ m.textContent = msg; m.hidden = false; }
+  }
+}
+function save(scope, idx, immediate){
+  const now = Date.now();
+  S.updatedAt = now;
+  const sc = scope || 'local';
+  if(sc === 'profile'){
+    const i = (idx === 0 || idx === 1) ? idx : S.who;
+    S.people[i].updatedAt = now;
+    dirty['p' + i] = true;
+  } else if(sc === 'shared'){
+    S.sharedUpdatedAt = now;
+    dirty.shared = true;
+  } else if(sc === 'all'){
+    S.people[0].updatedAt = now;
+    S.people[1].updatedAt = now;
+    S.sharedUpdatedAt = now;
+    dirty.p0 = true; dirty.p1 = true; dirty.shared = true;
+  }
   const ok = saveLocalStorage();
   if(serverMode){
     clearTimeout(saveTimer);
     saveTimer = setTimeout(pushToServer, 150);
+  }
+  if(cloudKey && (dirty.p0 || dirty.p1 || dirty.shared)){
+    clearTimeout(cloudTimer);
+    if(immediate){
+      pushCloudDirty(false);
+    } else {
+      setSaveBadge('ok', 'Saved · syncing...');
+      cloudTimer = setTimeout(() => pushCloudDirty(false), 1800);
+    }
+  } else if(serverMode){
     setSaveBadge('ok', 'Saving...');
   } else if(ok){
-    setSaveBadge(location.protocol === 'file:' ? 'warn' : 'ok', 'Saved ' + timeHM());
+    setSaveBadge(location.protocol === 'file:' ? 'warn' : 'ok', (cloudKey ? 'Cloud synced ' : 'Saved ') + timeHM());
   } else {
     setSaveBadge('err', 'Storage blocked');
   }
 }
+function consumeSyncHash(){
+  const rawHash = location.hash ? location.hash.slice(1) : '';
+  if(!rawHash.startsWith('sync=')) return null;
+  const params = new URLSearchParams(rawHash);
+  const k = (params.get('sync') || '').trim();
+  const whoParam = params.get('who');
+  const tab = params.get('tab') || 'drill';
+  if(k) setCloudKey(k);
+  if(whoParam === '0' || whoParam === '1'){
+    S.who = Number(whoParam);
+    saveLocalStorage();
+  }
+  try{ history.replaceState(null, '', location.pathname + '#' + tab); }catch(e){}
+  return tab;
+}
 async function detectServerAndSync(){
+  if(cloudKey){
+    await syncWithCloud(false);
+  }
   if(location.protocol === 'file:'){
-    $('#storage-warn').hidden = false;
-    setSaveBadge('warn', 'File mode');
+    if(!cloudKey){
+      $('#storage-warn').hidden = false;
+      setSaveBadge('warn', 'File mode');
+    }
     return;
   }
   const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   if(!isLocalHost){
     serverMode = false;
-    setSaveBadge('ok', 'Saved in browser');
+    if(!cloudKey) setSaveBadge('ok', 'Saved in browser');
     updateStorageDescription();
     return;
   }
@@ -620,24 +918,26 @@ async function detectServerAndSync(){
     if(!res.ok) return;
     const data = await res.json();
     serverMode = true;
-    if(data && data.v){
-      const remote = normalizeState(data);
-      if((remote.updatedAt || 0) > (S.updatedAt || 0)){
-        S = remote;
-        saveLocalStorage();
-        applyTheme();
-        refreshAll();
-      } else if((S.updatedAt || 0) > (remote.updatedAt || 0)){
+    if(!cloudKey){
+      if(data && data.v){
+        const remote = normalizeState(data);
+        if((remote.updatedAt || 0) > (S.updatedAt || 0)){
+          S = remote;
+          saveLocalStorage();
+          applyTheme();
+          refreshAll();
+        } else if((S.updatedAt || 0) > (remote.updatedAt || 0)){
+          await pushToServer();
+        }
+      } else if(S.updatedAt > 0){
         await pushToServer();
       }
-    } else if(S.updatedAt > 0){
-      await pushToServer();
+      setSaveBadge('ok', 'Disk sync active');
     }
-    setSaveBadge('ok', 'Disk sync active');
     updateStorageDescription();
   }catch(e){
     serverMode = false;
-    setSaveBadge('ok', 'Saved in browser');
+    if(!cloudKey) setSaveBadge('ok', 'Saved in browser');
     updateStorageDescription();
   }
 }
@@ -669,12 +969,14 @@ function updateCountdown(){
 function updateStorageDescription(){
   const el = $('#s-storage-desc');
   if(!el) return;
-  if(serverMode){
+  if(cloudKey){
+    el.textContent = 'Cloud sync is connected (plus automatic local browser cache). You can still download a JSON backup or copy a manual sync code anytime.';
+  } else if(serverMode){
     el.textContent = 'Disk sync is active: every answer is saved automatically to progress.json on disk (plus browser storage). Clearing your browser cache will not lose your progress.';
   } else if(location.protocol === 'file:'){
-    el.textContent = 'Opened from file://. Chrome usually retains localStorage per file, while Safari may clear it. For guaranteed saving, launch serve.py locally (writes progress.json) or host on HTTPS, or download a JSON backup below.';
+    el.textContent = 'Opened from file://. Chrome usually retains localStorage per file, while Safari may clear it. Connect Cloud Sync above, launch serve.py locally, or download a JSON backup below.';
   } else {
-    el.textContent = 'Progress saves automatically in this browser on this HTTPS origin. Use a Sync Code or JSON backup below to copy progress between your Mac and phone.';
+    el.textContent = 'Progress saves automatically in this browser. Connect Cloud Sync above to keep Mac and phones synced automatically, or use JSON backup below.';
   }
 }
 
@@ -861,8 +1163,8 @@ function renderDrill(){
     $('#d-show').onclick = () => { shown = true; hush(); renderDrill(); };
     $('#d-hear').onclick = () => say(cur.q);
   } else {
-    $('#d-miss').onclick = () => { bump(cur, false); save(); renderProgress(); nextDrill(true); };
-    $('#d-got').onclick = () => { bump(cur, true); save(); renderProgress(); nextDrill(true); };
+    $('#d-miss').onclick = () => { bump(cur, false); save('profile', S.who); renderProgress(); nextDrill(true); };
+    $('#d-got').onclick = () => { bump(cur, true); save('profile', S.who); renderProgress(); nextDrill(true); };
   }
 }
 
@@ -969,7 +1271,7 @@ function mockMark(ok){
     me().hist.unshift({d: new Date().toISOString().slice(0, 10), ok: M.ok, bad: M.bad});
     me().hist = me().hist.slice(0, 20);
   }
-  save(); renderProgress(); renderMock();
+  save('profile', S.who, M.done); renderProgress(); renderMock();
   if(!M.done && S.opt.speak) say(M.order[M.i].q);
 }
 function histHTML(){
@@ -1403,12 +1705,13 @@ function renderSettings(){
   $('#s-local').innerHTML = Object.keys(LOCAL_LABEL).map(k =>
     '<label class="field" for="loc-' + k + '"><span>' + esc(LOCAL_LABEL[k][0]) + '</span><textarea id="loc-' + k + '" data-k="' + k + '" rows="2">' + esc((S.local[k] || []).join('\n')) + '</textarea><small>' + esc(LOCAL_LABEL[k][1]) + '</small></label>').join('');
   Array.prototype.forEach.call(document.querySelectorAll('#s-local textarea'), t => {
-    t.oninput = () => { S.local[t.dataset.k] = t.value.split('\n').map(x => x.trim()).filter(Boolean); save(); renderLocalSummary(); };
+    t.oninput = () => { S.local[t.dataset.k] = t.value.split('\n').map(x => x.trim()).filter(Boolean); save('shared'); renderLocalSummary(); };
   });
   $('#s-speakerok').checked = !!S.speakerOk;
   $('#s-repok').checked = !!S.repOk;
   $('#s-rate').value = String(S.opt.rate);
   $('#s-theme').value = S.opt.theme || 'auto';
+  updateCloudUI();
   updateStorageDescription();
   resetLabel(false);
 }
@@ -1472,8 +1775,8 @@ document.addEventListener('keydown', e => {
   if(activeTab === 'drill' && cur){
     if(e.code === 'Space' && !shown){ e.preventDefault(); shown = true; hush(); renderDrill(); }
     else if(e.key.toLowerCase() === 'r'){ e.preventDefault(); say(cur.q); }
-    else if(shown && (e.key === '1' || e.key.toLowerCase() === 'm')){ e.preventDefault(); bump(cur, false); save(); renderProgress(); nextDrill(true); }
-    else if(shown && (e.key === '2' || e.key.toLowerCase() === 'g' || e.key === 'Enter')){ e.preventDefault(); bump(cur, true); save(); renderProgress(); nextDrill(true); }
+    else if(shown && (e.key === '1' || e.key.toLowerCase() === 'm')){ e.preventDefault(); bump(cur, false); save('profile', S.who); renderProgress(); nextDrill(true); }
+    else if(shown && (e.key === '2' || e.key.toLowerCase() === 'g' || e.key === 'Enter')){ e.preventDefault(); bump(cur, true); save('profile', S.who); renderProgress(); nextDrill(true); }
   } else if(activeTab === 'mock' && M && !M.done){
     if(e.code === 'Space' && !M.shown){ e.preventDefault(); M.shown = true; hush(); renderMock(); }
     else if(e.key.toLowerCase() === 'r'){ e.preventDefault(); say(M.order[M.i].q); }
@@ -1486,6 +1789,8 @@ document.addEventListener('keydown', e => {
 function start(){
   const restored = loadLocalStorage();
   if(restored) S = restored;
+  cloudKey = loadCloudKey();
+  const syncTab = consumeSyncHash();
   applyTheme();
 
   $('#f-sec').innerHTML = '<option value="">All topics</option>' + SECTIONS.map((s, i) => '<option value="' + i + '">' + esc(s) + '</option>').join('');
@@ -1530,17 +1835,44 @@ function start(){
   $('#c-vocab-search').oninput = renderCoachVocab;
   renderCoachWalk(); renderCoachQA(); renderCoachEng(); renderCoachVocab();
 
-  $('#s-name0').oninput = e => { S.people[0].name = e.target.value.trim() || 'First person'; save(); renderProfile(); resetLabel(false); };
-  $('#s-date0').onchange = e => { S.people[0].interviewDate = e.target.value; save(); updateCountdown(); };
-  $('#s-name1').oninput = e => { S.people[1].name = e.target.value.trim() || 'Second person'; save(); renderProfile(); resetLabel(false); };
-  $('#s-date1').onchange = e => { S.people[1].interviewDate = e.target.value; save(); updateCountdown(); };
-  $('#s-speakerok').onchange = e => { S.speakerOk = e.target.checked; save(); renderLocalSummary(); renderDrill(); };
-  $('#s-repok').onchange = e => { S.repOk = e.target.checked; save(); renderLocalSummary(); renderDrill(); };
-  $('#s-load-defaults').onclick = () => { S.local = clone(LOCAL_DEFAULT); S.repOk = true; save(); renderSettings(); renderLocalSummary(); renderDrill(); };
-  $('#s-voice').onchange = e => { S.opt.voice = e.target.value; save(); };
-  $('#s-rate').onchange = e => { S.opt.rate = Number(e.target.value) || 1; save(); };
-  $('#s-theme').onchange = e => { S.opt.theme = e.target.value; applyTheme(); save(); };
+  $('#s-name0').oninput = e => { S.people[0].name = e.target.value.trim() || 'First person'; save('profile', 0); renderProfile(); updateCloudUI(); resetLabel(false); };
+  $('#s-date0').onchange = e => { S.people[0].interviewDate = e.target.value; save('profile', 0, true); updateCountdown(); };
+  $('#s-name1').oninput = e => { S.people[1].name = e.target.value.trim() || 'Second person'; save('profile', 1); renderProfile(); updateCloudUI(); resetLabel(false); };
+  $('#s-date1').onchange = e => { S.people[1].interviewDate = e.target.value; save('profile', 1, true); updateCountdown(); };
+  $('#s-speakerok').onchange = e => { S.speakerOk = e.target.checked; save('shared', null, true); renderLocalSummary(); renderDrill(); };
+  $('#s-repok').onchange = e => { S.repOk = e.target.checked; save('shared', null, true); renderLocalSummary(); renderDrill(); };
+  $('#s-load-defaults').onclick = () => { S.local = clone(LOCAL_DEFAULT); S.repOk = true; save('shared', null, true); renderSettings(); renderLocalSummary(); renderDrill(); };
+  $('#s-voice').onchange = e => { S.opt.voice = e.target.value; save('local'); };
+  $('#s-rate').onchange = e => { S.opt.rate = Number(e.target.value) || 1; save('local'); };
+  $('#s-theme').onchange = e => { S.opt.theme = e.target.value; applyTheme(); save('local'); };
   $('#s-test').onclick = () => say('What is the supreme law of the land? The Constitution.');
+
+  $('#s-cloud-connect').onclick = () => {
+    const k = ($('#s-cloud-key').value || '').trim();
+    if(!k){ updateCloudUI('Enter your private sync key first.'); return; }
+    setCloudKey(k);
+    syncWithCloud(true);
+  };
+  $('#s-cloud-sync').onclick = () => {
+    if(!cloudKey){ updateCloudUI('Connect a sync key first.'); return; }
+    syncWithCloud(true);
+  };
+  async function copySetupLink(whoIdx){
+    if(!cloudKey){ updateCloudUI('Connect your sync key first to generate a setup link.'); return; }
+    const base = (location.protocol === 'https:' || location.protocol === 'http:') ? (location.origin + location.pathname) : 'https://dudemeister23.github.io/civics-2025/';
+    const link = base + '#sync=' + encodeURIComponent(cloudKey) + '&who=' + whoIdx;
+    try{ await navigator.clipboard.writeText(link); updateCloudUI('Copied private setup link for ' + S.people[whoIdx].name + '. Open it once on any device to enable sync.'); }
+    catch(e){ updateCloudUI('Setup link: ' + link); }
+  }
+  $('#s-cloud-link0').onclick = () => copySetupLink(0);
+  $('#s-cloud-link1').onclick = () => copySetupLink(1);
+  $('#s-cloud-disconnect').onclick = () => {
+    setCloudKey('');
+    cloudState = 'off';
+    setSaveBadge('ok', 'Saved in browser');
+    updateCloudUI('Disconnected from cloud sync on this device. Local progress stays intact.');
+    updateStorageDescription();
+  };
 
   $('#s-export').onclick = () => {
     const blob = new Blob([JSON.stringify(S, null, 2)], {type: 'application/json'});
@@ -1559,7 +1891,7 @@ function start(){
     reader.onload = () => {
       try{
         S = normalizeState(JSON.parse(String(reader.result)));
-        applyTheme(); save(); refreshAll();
+        applyTheme(); save('all', null, true); refreshAll();
         showTransferMsg('Backup restored successfully.');
       }catch(err){ showTransferMsg('Could not read that JSON file.'); }
       e.target.value = '';
@@ -1575,21 +1907,37 @@ function start(){
   $('#s-load-code').onclick = () => {
     try{
       S = decodeSync($('#s-sync-code').value);
-      applyTheme(); save(); refreshAll();
+      applyTheme(); save('all', null, true); refreshAll();
       showTransferMsg('Progress loaded from sync code.');
     }catch(e){ showTransferMsg('Invalid sync code. Paste the full CIVICS2:... text.'); }
   };
   $('#s-reset').onclick = () => {
     if(!resetArmed){ resetLabel(true); return; }
     me().box = {}; me().hist = []; me().stats = {answered: 0, correct: 0, lastActive: ''};
-    save(); refreshAll();
+    save('profile', S.who, true); refreshAll();
   };
 
-  window.addEventListener('hashchange', () => showTab(location.hash.slice(1), true));
-  document.addEventListener('visibilitychange', () => { if(document.hidden && playing) stopListen(); });
+  window.addEventListener('hashchange', () => {
+    const tab = consumeSyncHash();
+    if(tab){
+      renderProfile(); refreshAll(); showTab(tab, true); syncWithCloud(false);
+    } else {
+      showTab(location.hash.slice(1), true);
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){
+      if(playing) stopListen();
+      pushCloudDirty(true);
+    } else if(cloudKey && Date.now() - cloudLastPull > 15000){
+      syncWithCloud(false);
+    }
+  });
+  window.addEventListener('pagehide', () => pushCloudDirty(true));
+  window.addEventListener('online', () => { if(cloudKey) syncWithCloud(false); });
 
   renderProfile(); renderProgress(); nextDrill(false); renderMock(); renderLocalSummary(); renderSettings();
-  showTab(location.hash.slice(1) || 'drill', true);
+  showTab(syncTab || location.hash.slice(1) || 'drill', true);
   detectServerAndSync();
 }
 start();
