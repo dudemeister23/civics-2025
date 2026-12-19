@@ -510,6 +510,13 @@ async function detectServerAndSync(){
     setSaveBadge('warn', 'File mode');
     return;
   }
+  const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if(!isLocalHost){
+    serverMode = false;
+    setSaveBadge('ok', 'Saved in browser');
+    updateStorageDescription();
+    return;
+  }
   try{
     const res = await fetch('/api/progress', {cache: 'no-store'});
     if(!res.ok) return;
