@@ -158,6 +158,25 @@ details ul{padding:0 0 14px 3.6em;display:flex;flex-direction:column;gap:4px;fon
 .field small{font-size:13px;color:var(--ink-2)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{background:var(--sheet);border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:12px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:7px 13px;min-height:38px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stage-list{display:flex;flex-direction:column;gap:10px}
+.stage{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage-title{font-weight:700;font-size:15px}
+.stage-time{font-family:var(--font-mono);font-size:11px;color:var(--ink-2);text-transform:uppercase}
+.coach-block{border-top:1px dashed var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.coach-box{padding:10px 12px;border-radius:4px;background:var(--subtle);border:1px solid var(--rule)}
+.coach-box.good{background:var(--good-bg);border-color:var(--good)}
+.coach-box.avoid{background:var(--miss-bg);border-color:var(--miss)}
+.coach-box strong{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.dict-res{padding:10px 12px;border-radius:4px;font-size:14px;border:1px solid var(--rule)}
+.dict-res.pass{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.dict-res.miss{background:var(--miss-bg);border-color:var(--miss);color:var(--miss)}
+.vocab-item{border-bottom:1px solid var(--rule)}
+.vocab-item summary{grid-template-columns:1fr auto}
+.vocab-item p{padding:0 0 12px;font-size:15px;color:var(--ink-2)}
 .src{font-size:12px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:14px;max-width:65ch;display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -182,7 +201,7 @@ details ul{padding:0 0 14px 3.6em;display:flex;flex-direction:column;gap:4px;fon
       <button role="tab" data-tab="mock" id="t-mock">Mock test</button>
       <button role="tab" data-tab="listen" id="t-listen">Listen</button>
       <button role="tab" data-tab="browse" id="t-browse">All 128</button>
-      <button role="tab" data-tab="interview" id="t-interview">Interview</button>
+      <button role="tab" data-tab="interview" id="t-interview">Coach</button>
       <button role="tab" data-tab="settings" id="t-settings">Settings</button>
     </nav>
   </header>
@@ -263,37 +282,116 @@ details ul{padding:0 0 14px 3.6em;display:flex;flex-direction:column;gap:4px;fon
     </section>
 
     <section class="panel" id="p-interview" role="tabpanel" aria-labelledby="t-interview" hidden>
-      <div class="prose">
-        <h2>What happens in the room</h2>
-        <ol>
-          <li>The officer places you under oath and reviews your N-400 line by line. Your answers must match what you filed, and you report anything that changed since filing.</li>
-          <li><strong>Speaking.</strong> No separate test. The officer evaluates English during the interview conversation.</li>
-          <li><strong>Reading.</strong> You read one of up to three English sentences aloud correctly.</li>
-          <li><strong>Writing.</strong> You write one of up to three dictated English sentences correctly.</li>
-          <li><strong>Civics.</strong> Up to 20 questions from this 128-question list, asked aloud. You pass at 12 correct. The officer stops at 12 correct or 9 incorrect.</li>
-        </ol>
-        <p>You get two attempts. If you miss either English or civics, you are retested on that part only, between 60 and 90 days later.</p>
+      <div class="subtabs" role="group" aria-label="Coach sections">
+        <button type="button" data-csub="walk" aria-pressed="true">Room walkthrough</button>
+        <button type="button" data-csub="qa" aria-pressed="false">Officer Q&amp;A</button>
+        <button type="button" data-csub="eng" aria-pressed="false">English test</button>
+        <button type="button" data-csub="vocab" aria-pressed="false">Vocabulary &amp; dates</button>
+      </div>
 
-        <h2>Rehearse your own N-400</h2>
-        <p>Practice answering out loud from memory, then check against your filed copy. Each spouse rehearses with their own form.</p>
-        <ul>
-          <li>Full legal name, any other names used, and date of birth.</li>
-          <li>Date permanent residence began and current address move-in date (plus 5-year address history).</li>
-          <li>Every employer, self-employment entry, and date range over the past 5 years.</li>
-          <li>Every trip outside the United States of 24 hours or longer in the past 5 years (dates and countries).</li>
-          <li>Marital history, spouse details, and children's names, birth dates, and residence.</li>
-          <li>Every Part 9 yes/no question: know what each term means in plain English and why your answer is what it is.</li>
-          <li>Anything that changed since you filed Form N-400: international trips, job changes, moves, or traffic citations.</li>
-        </ul>
+      <div id="c-walk" class="panel">
+        <div class="card">
+          <div class="prose">
+            <h2>What actually happens in the room</h2>
+            <p class="note">Most clean N-400 interviews take <strong>15 to 25 minutes</strong> inside the officer's office (waiting time outside accounts for most of the 2-hour notice estimate). The interview is structured, polite, and administrative, not a cross-examination.</p>
+          </div>
+          <div class="stage-list" id="coach-stages"></div>
+        </div>
 
-        <h2>Dynamic officeholder answers (updated Dec 19, 2026)</h2>
-        <p>Eight questions depend on where you live and who holds office on your interview day.</p>
-        <ul id="local-summary"></ul>
-        <p><strong>January 2027 transition checkpoint:</strong> Florida Governor-elect <strong>Byron Donalds</strong> is scheduled to be sworn in on <strong>January 5, 2027</strong> (succeeding Ron DeSantis for January 2027 interviews). The 120th Congress convenes and elects the Speaker of the House on <strong>January 3, 2027</strong> (Democratic nominee <strong>Hakeem Jeffries</strong>). Confirm the Speaker vote right after January 3 at <a href="https://www.uscis.gov/citizenship/testupdates" target="_blank" rel="noopener">uscis.gov/citizenship/testupdates</a> and update Settings if anything changes.</p>
-        <p>Official verification links: <a href="https://www.uscis.gov/citizenship/testupdates" target="_blank" rel="noopener">uscis.gov/citizenship/testupdates</a> (federal leaders), <a href="https://www.senate.gov/senators/" target="_blank" rel="noopener">senate.gov</a> (senators), <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a> (representative).</p>
+        <div class="card">
+          <div class="prose">
+            <h2>Calm rules of thumb</h2>
+            <ul>
+              <li><strong>Answer only what is asked.</strong> Give a direct, honest answer without volunteering long stories or speculating.</li>
+              <li><strong>Ask for repetition freely.</strong> Saying "Could you repeat that?" or "Could you rephrase?" is completely fine and does not hurt your English score.</li>
+              <li><strong>State post-filing updates up front.</strong> If you took a trip, changed jobs, moved, or had a citation after filing, mention it calmly when the officer reaches that section.</li>
+              <li><strong>Keep backup papers organized in a slim folder.</strong> Hand over documents only if the officer asks for them.</li>
+            </ul>
+            <h2>Rehearse your own N-400</h2>
+            <p class="note">Say these out loud from memory, then check against your filed copy:</p>
+            <ul>
+              <li>Full legal name, any other names used, and date of birth.</li>
+              <li>Date permanent residence began and current address move-in date (plus 5-year address history).</li>
+              <li>Every employer, self-employment entry, and date range over the past 5 years.</li>
+              <li>Every trip outside the United States of 24 hours or longer in the past 5 years (dates and countries).</li>
+              <li>Marital history, spouse details, and children's names, birth dates, and residence.</li>
+              <li>Every Part 9 yes/no question: know what each term means in plain English and why your answer is what it is.</li>
+              <li>Anything that changed since you filed Form N-400: international trips, job changes, moves, or traffic citations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-        <h2>On interview day</h2>
-        <p>Follow your official USCIS interview notice for arrival timing and required documents. The notice is the authority; this trainer is study prep only.</p>
+      <div id="c-qa" class="panel" hidden>
+        <div class="row">
+          <select id="c-qa-cat" aria-label="Question category">
+            <option value="all">All officer prompts</option>
+            <option value="opening">Opening &amp; updates</option>
+            <option value="background">Taxes, work &amp; travel</option>
+            <option value="part9">Part 9 &amp; definitions</option>
+          </select>
+          <span class="label" id="c-qa-pos"></span>
+        </div>
+        <div class="sheet" id="c-qa-sheet" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn quiet" id="c-qa-prev">Previous</button>
+          <button class="btn primary" id="c-qa-next">Next prompt</button>
+        </div>
+      </div>
+
+      <div id="c-eng" class="panel" hidden>
+        <div class="card">
+          <div class="label">Reading test · Read 1 of 3 sentences aloud</div>
+          <p class="note">The officer displays a short sentence on a tablet and asks you to read it aloud cleanly. Practice with authentic USCIS vocabulary sentences:</p>
+          <div class="sheet" style="border-top-width:2px">
+            <div class="q" id="c-read-text"></div>
+            <div class="actions">
+              <button class="btn primary" id="c-read-next">Next sentence</button>
+              <button class="btn quiet" id="c-read-hear">Hear example</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="label">Writing test · Write 1 of 3 dictated sentences</div>
+          <p class="note">The officer reads a short sentence aloud and you write it on a tablet stylus. USCIS scores for legible, understandable meaning (minor capitalization or punctuation slips are fine).</p>
+          <div class="actions">
+            <button class="btn primary" id="c-write-hear">Hear sentence</button>
+            <button class="btn quiet" id="c-write-slow">Hear slower</button>
+            <button class="btn quiet" id="c-write-next">New sentence</button>
+          </div>
+          <label class="field" for="c-write-in">
+            <span>Type what you hear</span>
+            <input type="text" id="c-write-in" autocomplete="off" spellcheck="false" placeholder="Click 'Hear sentence', then type here...">
+          </label>
+          <div class="actions">
+            <button class="btn good" id="c-write-check">Check answer</button>
+            <button class="btn quiet" id="c-write-reveal">Show sentence</button>
+          </div>
+          <div class="dict-res" id="c-write-res" hidden></div>
+        </div>
+      </div>
+
+      <div id="c-vocab" class="panel" hidden>
+        <div class="card">
+          <div class="prose">
+            <h2>Part 9 plain-English vocabulary</h2>
+            <p class="note">Officers routinely test English comprehension by asking "What does [word] mean?" right after a Part 9 yes/no question. Tap any term for a crisp, natural definition.</p>
+          </div>
+          <input type="text" id="c-vocab-search" placeholder="Filter vocabulary terms..." aria-label="Filter vocabulary terms">
+          <div id="c-vocab-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="prose">
+            <h2>Dynamic officeholder answers (updated Dec 19, 2026)</h2>
+            <p class="note">Eight civics questions depend on who holds office on your interview day.</p>
+            <ul id="local-summary"></ul>
+            <p><strong>January 2027 transition checkpoint:</strong> Florida Governor-elect <strong>Byron Donalds</strong> is scheduled to be sworn in on <strong>January 5, 2027</strong> (succeeding Ron DeSantis for January 2027 interviews). The 120th Congress convenes and elects the Speaker of the House on <strong>January 3, 2027</strong> (Democratic nominee <strong>Hakeem Jeffries</strong>). Confirm the Speaker vote right after January 3 at <a href="https://www.uscis.gov/citizenship/testupdates" target="_blank" rel="noopener">uscis.gov/citizenship/testupdates</a> and update Settings if anything changes.</p>
+            <p>Official links: <a href="https://www.uscis.gov/citizenship/testupdates" target="_blank" rel="noopener">uscis.gov/citizenship/testupdates</a> · <a href="https://www.senate.gov/senators/" target="_blank" rel="noopener">senate.gov</a> · <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a></p>
+            <p class="note">Follow your official USCIS interview notice for arrival timing and required documents. The notice is the authority; this trainer is study prep only.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -994,7 +1092,298 @@ function renderBrowse(){
   $('#browse-list').innerHTML = h || '<p class="note">No question matches that filter.</p>';
 }
 
-/* ---------- interview and settings ---------- */
+/* ---------- interview coach ---------- */
+const COACH_STAGES = [
+  {
+    n: 'Step 1', time: 'Before room · 15-45 min wait',
+    title: 'Security check-in and waiting room',
+    body: 'Arrive no earlier than 30 minutes before your notice time. Show your printed interview notice and photo ID at security, check in at the front desk, and keep your phone silent. An officer calls your name when ready.'
+  },
+  {
+    n: 'Step 2', time: '1-2 min',
+    title: 'Swearing in under oath and ID check',
+    body: 'Before sitting down, the officer asks you to raise your right hand and swear or affirm to tell the truth. They collect your Green Card, passport(s), and state ID, and may take a quick photo and index-finger biometric check.'
+  },
+  {
+    n: 'Step 3', time: '5-8 min',
+    title: '2025 Civics Test and English Reading & Writing',
+    body: 'Many officers run the tests right at the start to get them out of the way. Civics: up to 20 oral questions from the 128-question bank; they stop as soon as you hit 12 correct (pass) or 9 incorrect. Reading: read 1 of 3 short sentences on a tablet. Writing: write 1 of 3 dictated sentences on the tablet.'
+  },
+  {
+    n: 'Step 4', time: '10-15 min',
+    title: 'N-400 application review under oath',
+    body: 'The officer walks through your filed N-400: legal name, address, employment, international trips, family, taxes, and Part 9 yes/no questions. They update any changes since filing (new trips, jobs, citations) and may ask what 2-3 Part 9 words mean to verify English comprehension.'
+  },
+  {
+    n: 'Step 5', time: '2-3 min',
+    title: 'Reviewing updates and digital signature',
+    body: 'You review any edits the officer made on the screen, sign to confirm your application is true and complete, and sign your willingness to take the Oath of Allegiance.'
+  },
+  {
+    n: 'Step 6', time: '1-2 min',
+    title: 'Result sheet (Form N-652) and Oath ceremony',
+    body: 'The officer hands you Form N-652 ("Congratulations! Your application has been recommended for approval" or "A decision cannot yet be made" if supervisor review is needed). Some field offices offer a same-day administrative oath if capacity allows; otherwise you receive a mailed oath notice (Form N-445) later.'
+  }
+];
+
+const COACH_QA = [
+  {
+    cat: 'opening',
+    q: 'Do you swear or affirm that the testimony you are about to give is the truth, the whole truth, and nothing but the truth?',
+    why: 'Every naturalization interview is conducted under oath before any substantive questions begin.',
+    good: '"Yes, I do." Stay standing with your right hand raised until the officer invites you to sit.',
+    avoid: 'Do not sit down before being invited or answer casually ("Sure").'
+  },
+  {
+    cat: 'opening',
+    q: 'How are you doing today? Did you have any trouble finding the office?',
+    why: 'Informal small talk doubles as the first check of natural English speaking and comprehension.',
+    good: 'Respond warmly and naturally in a full sentence ("I am doing well, thank you. Traffic was smooth and parking was easy.").',
+    avoid: 'Overthinking it or giving tense one-word answers.'
+  },
+  {
+    cat: 'opening',
+    q: 'Before we review your application, has anything changed since you submitted your N-400?',
+    why: 'Eligibility must hold continuously through the interview and oath, not only on the filing date.',
+    good: 'State clearly either "No changes" or list any post-filing international trip, job change, address move, or traffic citation calmly with exact dates.',
+    avoid: 'Hiding a post-filing trip or waiting until the end to mention a change.'
+  },
+  {
+    cat: 'background',
+    q: 'Do you currently owe any overdue federal, state, or local taxes?',
+    why: 'Tax compliance is a central Good Moral Character check. Notice the strict present tense: "currently owe."',
+    good: 'If all returns are filed and every personal and business balance is paid ($0 owed), answer calmly: "No." If the officer specifically asks about past resolved late filings or state business penalties, keep it factual: "I had minor late state filings while winding down a business; every balance, penalty, and interest was paid in full before I filed, and the accounts show a zero balance. I brought my receipts and tax transcripts if you would like to see them."',
+    avoid: 'Do not volunteer an anxious backstory if not asked, and do not confuse paid historical penalties with currently owing overdue tax.'
+  },
+  {
+    cat: 'background',
+    q: 'Have you filed your federal income tax returns every year since becoming a permanent resident?',
+    why: 'Verifies continuous Good Moral Character and confirms you never claimed nonresident-alien tax status.',
+    good: '"Yes, every year." Have your last 5 years of IRS tax return transcripts (and most recent filed return/acceptance) ready in your folder in case they ask to see them.',
+    avoid: 'Guessing filing years or forgetting whether an extension was followed by filing.'
+  },
+  {
+    cat: 'background',
+    q: 'Walk me through your employment and self-employment history over the last five years.',
+    why: 'Confirms accuracy of Part 7, checks for unexplained gaps, and verifies overall stability.',
+    good: 'Give a clean, chronological summary matching your filed N-400 (current role, prior W-2 roles, and any consulting or LLC ownership). If a date on the form was an estimate, it is fine to note that briefly if asked.',
+    avoid: 'Contradicting the timeline on your filed N-400 or forgetting a self-employment entry you listed.'
+  },
+  {
+    cat: 'background',
+    q: 'How many trips have you taken outside the United States in the last five years, and were any six months or longer?',
+    why: 'Confirms continuous residence (no trips >= 6 months) and physical presence (>= 30 months in the U.S.).',
+    good: 'State your trip count, approximate dates/countries, and confirm none lasted 6 months or longer. Mention any post-filing trip with exact departure and return dates.',
+    avoid: 'Guessing dates wildly when you can review your filed travel table right before the interview.'
+  },
+  {
+    cat: 'background',
+    q: 'How did you obtain your permanent residence, and what date did you become a permanent resident?',
+    why: 'Verifies lawful admission for permanent residence and checks your 5-year statutory clock.',
+    good: 'Give the exact "Resident Since" date printed on your Green Card and the category briefly (e.g., employment-based or family-based).',
+    avoid: 'Confusing the date you first arrived in the U.S. on a visa with your Green Card "Resident Since" date.'
+  },
+  {
+    cat: 'background',
+    q: 'Can you confirm your spouse and children details, and whether you support your children?',
+    why: 'Confirms family entries on the N-400 and Good Moral Character regarding dependent support.',
+    good: 'Confirm spouse name, marriage date/place, children names and birth dates, and confirm they live with you and you support them.',
+    avoid: 'Mixing up your marriage date with the certificate registration date.'
+  },
+  {
+    cat: 'part9',
+    q: 'Have you ever claimed to be a U.S. citizen in writing or any other way? What does "claim" mean?',
+    why: 'False claim to U.S. citizenship is a serious statutory bar; officers often ask for a definition to test English comprehension.',
+    good: '"No. To claim means to say or state that something is true, even if it is not."',
+    avoid: 'Freezing on the vocabulary follow-up; keep definitions short and plain.'
+  },
+  {
+    cat: 'part9',
+    q: 'Have you ever registered to vote or voted in any U.S. federal, state, or local election?',
+    why: 'Unlawful voting or voter registration is a strict Good Moral Character issue.',
+    good: '"No." (If asked why: "Because only U.S. citizens are allowed to vote.")',
+    avoid: 'Long explanations.'
+  },
+  {
+    cat: 'part9',
+    q: 'Have you ever been arrested, cited, detained, or confined by any law enforcement officer for any reason?',
+    why: 'Covers everything from arrests to traffic citations; officers verify disclosure honesty.',
+    good: 'Answer accurately matching your filed N-400. If you had any traffic ticket after filing, disclose it calmly with proof it was resolved/paid.',
+    avoid: 'Assuming minor citations never count if one occurred after filing.'
+  },
+  {
+    cat: 'part9',
+    q: 'Have you ever been a member of a Communist or totalitarian party? What is a totalitarian party?',
+    why: 'Tests statutory admissibility bars and Part 9 vocabulary comprehension.',
+    good: '"No. A totalitarian party is a political system where one group or leader has total control over the government and people have no real freedom."',
+    avoid: 'Giving an academic lecture; one plain sentence is ideal.'
+  },
+  {
+    cat: 'part9',
+    q: 'Have you ever persecuted any person because of race, religion, national origin, or political opinion? What does "persecute" mean?',
+    why: 'Routine Part 9 vocabulary check paired with human-rights eligibility questions.',
+    good: '"No. To persecute means to treat someone cruelly or unfairly because of who they are or what they believe."',
+    avoid: 'Confusing "persecute" with "prosecute" (bringing someone to court).'
+  },
+  {
+    cat: 'part9',
+    q: 'Did you register for the Selective Service?',
+    why: 'Required for males who lived in the U.S. (other than lawful nonimmigrants) between ages 18 and 26.',
+    good: 'If you became a permanent resident after age 26 (or are female), answer calmly: "No, it did not apply to me because I became a permanent resident after age 26" (or "I am female").',
+    avoid: 'Sounding unsure about whether you were required to register.'
+  },
+  {
+    cat: 'part9',
+    q: 'Do you support the Constitution and form of government of the United States, and are you willing to take the full Oath of Allegiance?',
+    why: 'Confirms attachment to constitutional principles and readiness for the Oath.',
+    good: '"Yes." If asked what the Oath of Allegiance is: "It is a solemn promise to be loyal to the United States and support the Constitution."',
+    avoid: 'Hesitating on the oath commitment questions (Part 9 items 31-37).'
+  },
+  {
+    cat: 'part9',
+    q: 'If the law requires it, are you willing to bear arms, perform noncombatant service, or do work of national importance?',
+    why: 'Officers frequently ask applicants to define "bear arms" or "noncombatant service" to confirm genuine understanding.',
+    good: '"Yes. Bearing arms means carrying weapons to defend the U.S. in the military; noncombatant service means helping the military without fighting, such as medical or support work; work of national importance means civilian help during a national emergency."',
+    avoid: 'Guessing "noncombatant" means refusing to help.'
+  },
+  {
+    cat: 'opening',
+    q: 'Is there anything else you want to clarify, or do you want to request a legal name change?',
+    why: 'Final confirmation before locking the electronic N-400 record for signature and decision.',
+    good: 'Confirm "No name change" (or your exact choice) and verify your legal name spelling on the screen before signing.',
+    avoid: 'Rushing past the final screen check; verify every spelling carefully.'
+  }
+];
+
+const READ_SENTS = [
+  'Abraham Lincoln was the President during the Civil War.',
+  'George Washington is the Father of Our Country.',
+  'Who elects Congress?',
+  'The President lives in the White House.',
+  'Citizens have the right to vote.',
+  'How many senators does Congress have?',
+  'When is Independence Day?',
+  'The United States has 50 states.',
+  'Where is the White House?',
+  'Freedom of speech is one right in the United States.',
+  'Why do people want to come to America?',
+  'Memorial Day is in May.'
+];
+
+const WRITE_SENTS = [
+  'Citizens can vote.',
+  'We pay taxes.',
+  'Washington is the Father of Our Country.',
+  'The President lives in the White House.',
+  'Congress meets in Washington, D.C.',
+  'Freedom of speech is one right.',
+  'Lincoln was President during the Civil War.',
+  'Independence Day is in July.',
+  'Thanksgiving is in November.',
+  'Flag Day is in June.',
+  'The United States has fifty states.',
+  'Alaska is the largest state.'
+];
+
+const PART9_VOCAB = [
+  ['Claim (U.S. citizenship)', 'To say or state that something is true, even if it is not.'],
+  ['Overdue taxes', 'Taxes that are past the legal due date and still unpaid right now.'],
+  ['Nonresident alien', 'A person who is not a U.S. citizen and does not treat themselves as a U.S. resident for tax purposes.'],
+  ['Cite / Citation', 'An official order from police or a court to appear or pay a fine, such as a traffic ticket.'],
+  ['Detain', 'To hold someone in custody or stop them from leaving freely.'],
+  ['Probation / Parole', 'Court-supervised freedom instead of prison (probation), or early supervised release from prison (parole).'],
+  ['Persecute', 'To treat a person or group cruelly or unfairly because of their race, religion, nationality, or beliefs.'],
+  ['Totalitarian party', 'A political system where one party or leader holds complete control and citizens lack basic freedoms.'],
+  ['Advocate', 'To publicly support, promote, or push for an idea or action.'],
+  ['Habitual drunkard', 'Someone who regularly drinks too much alcohol and cannot control their drinking.'],
+  ['Alimony / Child support', 'Court-ordered or legal financial support paid to a former spouse or to support your children.'],
+  ['Fraud / Misrepresentation', 'Intentionally lying or giving false documents to gain an unfair or illegal benefit.'],
+  ['Deport / Removal', 'When the government legally forces a noncitizen to leave the United States.'],
+  ['Hereditary title / Nobility', 'A royal or aristocratic rank passed down through a family, like prince or duke.'],
+  ['Oath of Allegiance', 'A formal promise to be loyal to the United States and uphold the U.S. Constitution.'],
+  ['Bear arms', 'To carry and use weapons to defend the United States in military service if required by law.'],
+  ['Noncombatant service', 'Military support duties that do not involve fighting or carrying weapons (for example, medical or administrative roles).'],
+  ['Work of national importance', 'Civilian service under government direction to help the country during an emergency (for example, disaster relief or hospital work).']
+];
+
+let coachSub = 'walk', qaIdx = 0, qaShown = false, readIdx = 0, writeIdx = 0;
+
+function showCoachSub(sub){
+  coachSub = sub;
+  hush();
+  ['walk','qa','eng','vocab'].forEach(k => {
+    $('#c-' + k).hidden = k !== sub;
+    const btn = document.querySelector('[data-csub="' + k + '"]');
+    if(btn) btn.setAttribute('aria-pressed', k === sub ? 'true' : 'false');
+  });
+  if(sub === 'qa') renderCoachQA();
+  if(sub === 'eng') renderCoachEng();
+  if(sub === 'vocab') renderCoachVocab();
+}
+function renderCoachWalk(){
+  $('#coach-stages').innerHTML = COACH_STAGES.map(st =>
+    '<div class="stage"><div class="stage-head"><span class="stage-title">' + esc(st.n) + ': ' + esc(st.title) + '</span><span class="stage-time">' + esc(st.time) + '</span></div><div class="note" style="max-width:none">' + esc(st.body) + '</div></div>'
+  ).join('');
+}
+function qaPool(){
+  const cat = $('#c-qa-cat').value;
+  return cat === 'all' ? COACH_QA : COACH_QA.filter(x => x.cat === cat);
+}
+function renderCoachQA(){
+  const list = qaPool();
+  if(!list.length) return;
+  if(qaIdx >= list.length) qaIdx = 0;
+  if(qaIdx < 0) qaIdx = list.length - 1;
+  const item = list[qaIdx];
+  $('#c-qa-pos').textContent = 'Prompt ' + (qaIdx + 1) + ' of ' + list.length;
+  let h = '<div class="label">Officer asks</div>';
+  h += '<div class="q">' + esc(item.q) + '</div>';
+  h += '<div class="actions">';
+  h += '<button class="btn primary" id="c-qa-toggle">' + (qaShown ? 'Hide coaching' : 'Show coaching') + '</button>';
+  h += '<button class="btn quiet" id="c-qa-hear">Hear officer</button>';
+  h += '</div>';
+  if(qaShown){
+    h += '<div class="coach-block">';
+    h += '<div class="coach-box"><strong>Why the officer asks this</strong>' + esc(item.why) + '</div>';
+    h += '<div class="coach-box good"><strong>Strong, calm answer</strong>' + esc(item.good) + '</div>';
+    h += '<div class="coach-box avoid"><strong>What to avoid</strong>' + esc(item.avoid) + '</div>';
+    h += '</div>';
+  }
+  $('#c-qa-sheet').innerHTML = h;
+  $('#c-qa-toggle').onclick = () => { qaShown = !qaShown; renderCoachQA(); };
+  $('#c-qa-hear').onclick = () => say(item.q);
+}
+function normSentence(s){
+  return String(s).toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\b50\b/g, 'fifty').replace(/\s+/g, ' ').trim();
+}
+function renderCoachEng(){
+  $('#c-read-text').textContent = READ_SENTS[readIdx % READ_SENTS.length];
+}
+function checkDictation(){
+  const target = WRITE_SENTS[writeIdx % WRITE_SENTS.length];
+  const typed = $('#c-write-in').value.trim();
+  const res = $('#c-write-res');
+  if(!typed){
+    res.className = 'dict-res miss';
+    res.textContent = 'Type the sentence you heard first, or click "Show sentence."';
+    res.hidden = false;
+    return;
+  }
+  const ok = normSentence(typed) === normSentence(target);
+  res.className = 'dict-res ' + (ok ? 'pass' : 'miss');
+  res.innerHTML = ok
+    ? '<strong>Pass.</strong> Matches official sentence: "' + esc(target) + '"'
+    : '<strong>Check spelling:</strong> Official sentence is "' + esc(target) + '".';
+  res.hidden = false;
+}
+function renderCoachVocab(){
+  const term = ($('#c-vocab-search').value || '').trim().toLowerCase();
+  const items = PART9_VOCAB.filter(([w, d]) => !term || (w + ' ' + d).toLowerCase().indexOf(term) >= 0);
+  $('#c-vocab-list').innerHTML = items.length ? items.map(([w, d]) =>
+    '<details class="vocab-item"' + (term ? ' open' : '') + '><summary><strong>' + esc(w) + '</strong><span class="label">Define</span></summary><p>' + esc(d) + '</p></details>'
+  ).join('') : '<p class="note">No term matches that filter.</p>';
+  renderLocalSummary();
+}
 function renderLocalSummary(){
   $('#local-summary').innerHTML = Object.keys(LOCAL_LABEL).map(k => {
     const v = (S.local[k] || []).filter(Boolean);
@@ -1056,6 +1445,7 @@ function decodeSync(str){
 const TABS = ['drill','mastery','mock','listen','browse','interview','settings'];
 let activeTab = 'drill';
 function showTab(t, fromHash){
+  if(t === 'coach') t = 'interview';
   if(TABS.indexOf(t) < 0) t = 'drill';
   activeTab = t;
   stopListen(); hush();
@@ -1063,7 +1453,7 @@ function showTab(t, fromHash){
   if(t === 'mastery') renderMastery();
   if(t === 'browse') renderBrowse();
   if(t === 'mock') renderMock();
-  if(t === 'interview') renderLocalSummary();
+  if(t === 'interview'){ renderLocalSummary(); showCoachSub(coachSub); }
   if(t === 'settings') renderSettings();
   if(t === 'listen') showListen(lq, false);
   if(!fromHash){ try{ history.replaceState(null, '', '#' + t); }catch(e){} }
@@ -1117,6 +1507,28 @@ function start(){
   $('#l-skip').onclick = () => { if(playing) listenLoop(); else { lq = nextListen(); showListen(lq, false); setPlaying(false); } };
   $('#b-search').oninput = renderBrowse;
   $('#b-filter').onchange = renderBrowse;
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-csub]'), btn => {
+    btn.onclick = () => showCoachSub(btn.dataset.csub);
+  });
+  $('#c-qa-cat').onchange = () => { qaIdx = 0; qaShown = false; renderCoachQA(); };
+  $('#c-qa-prev').onclick = () => { qaIdx--; qaShown = false; renderCoachQA(); };
+  $('#c-qa-next').onclick = () => { qaIdx++; qaShown = false; renderCoachQA(); };
+  $('#c-read-next').onclick = () => { readIdx = (readIdx + 1) % READ_SENTS.length; renderCoachEng(); };
+  $('#c-read-hear').onclick = () => say(READ_SENTS[readIdx % READ_SENTS.length]);
+  $('#c-write-hear').onclick = () => say(WRITE_SENTS[writeIdx % WRITE_SENTS.length]);
+  $('#c-write-slow').onclick = () => { const prev = S.opt.rate; S.opt.rate = 0.78; say(WRITE_SENTS[writeIdx % WRITE_SENTS.length]).finally(() => { S.opt.rate = prev; }); };
+  $('#c-write-next').onclick = () => { writeIdx = (writeIdx + 1) % WRITE_SENTS.length; $('#c-write-in').value = ''; $('#c-write-res').hidden = true; say(WRITE_SENTS[writeIdx % WRITE_SENTS.length]); };
+  $('#c-write-check').onclick = checkDictation;
+  $('#c-write-reveal').onclick = () => {
+    const res = $('#c-write-res');
+    res.className = 'dict-res';
+    res.innerHTML = 'Official sentence: <strong>"' + esc(WRITE_SENTS[writeIdx % WRITE_SENTS.length]) + '"</strong>';
+    res.hidden = false;
+  };
+  $('#c-write-in').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); checkDictation(); } });
+  $('#c-vocab-search').oninput = renderCoachVocab;
+  renderCoachWalk(); renderCoachQA(); renderCoachEng(); renderCoachVocab();
 
   $('#s-name0').oninput = e => { S.people[0].name = e.target.value.trim() || 'First person'; save(); renderProfile(); resetLabel(false); };
   $('#s-date0').onchange = e => { S.people[0].interviewDate = e.target.value; save(); updateCountdown(); };
