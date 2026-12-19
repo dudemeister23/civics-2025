@@ -45,15 +45,16 @@ h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding-left:1.25em}
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:14px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--rule)}
-.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.brand-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.brand-pills{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:24px}
 .form-no,.label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.save-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:999px;background:var(--subtle);border:1px solid var(--rule);color:var(--ink-2)}
-.save-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.save-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--subtle);border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:104px}
+.save-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good);flex:0 0 auto}
 .save-pill.warn .dot{background:var(--mark)}
 .save-pill.err .dot{background:var(--miss)}
-.countdown-pill{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:500}
-h1{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-wrap:balance;margin-top:3px}
+.countdown-pill{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+h1{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
 select,input[type=text],input[type=password],input[type=date],textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-height:42px;max-width:100%}
 textarea{width:100%;min-height:74px;resize:vertical;line-height:1.4}
@@ -82,11 +83,12 @@ main{display:flex;flex-direction:column;gap:20px}
 .bar .seg-known{background:var(--good)}
 .bar .seg-learn{background:#d4941e}
 .bar .seg-miss{background:var(--miss)}
-.progress .label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress .label{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:17px}
 
 .sheet{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:16px}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pips{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap;min-height:20px}
+.sheet-head .label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pips{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);flex:0 0 auto;white-space:nowrap}
 .pip{width:8px;height:8px;border-radius:50%;border:1px solid var(--rule);background:transparent;display:inline-block}
 .pip.on{background:var(--good);border-color:var(--good)}
 .pip.miss{background:var(--miss);border-color:var(--miss)}
@@ -185,13 +187,13 @@ details ul{padding:0 0 14px 3.6em;display:flex;flex-direction:column;gap:4px;fon
 <div class="app">
   <header class="top">
     <div class="brand">
-      <div>
-        <div class="brand-meta">
-          <span class="form-no">Form M-1778 (09/25) · 2025 Civics Test</span>
+      <div class="brand-main">
+        <div class="form-no">Form M-1778 (09/25) · 2025 Civics Test</div>
+        <h1>Citizenship Interview Trainer</h1>
+        <div class="brand-pills">
           <span class="save-pill" id="save-pill" title="Storage status"><span class="dot"></span><span id="save-text">Saved</span></span>
           <span class="countdown-pill" id="countdown-pill" hidden></span>
         </div>
-        <h1>Citizenship Interview Trainer</h1>
       </div>
       <label class="who" for="profile">Practicing <select id="profile"></select></label>
     </div>
@@ -658,7 +660,7 @@ async function pushToServer(){
       body: JSON.stringify(S)
     });
     if(res.ok && !cloudKey){
-      setSaveBadge('ok', 'Saved to disk ' + timeHM());
+      setSaveBadge('ok', 'Disk ' + timeHM());
     }
   }catch(e){}
 }
@@ -732,15 +734,15 @@ async function pushCloudDirty(keepalive){
     if(dirty.shared){ const r = await pushCloudShared(keepalive); if(r) dirty.shared = false; else ok = false; }
     if(ok){
       cloudState = 'ok';
-      setSaveBadge('ok', 'Cloud synced ' + timeHM());
+      setSaveBadge('ok', 'Synced ' + timeHM());
       updateCloudUI('');
     } else if(cloudState !== 'err'){
       cloudState = 'offline';
-      setSaveBadge('warn', 'Saved locally');
+      setSaveBadge('warn', 'Offline');
     }
   }catch(e){
     cloudState = 'offline';
-    setSaveBadge('warn', 'Saved locally (offline)');
+    setSaveBadge('warn', 'Offline');
   }
 }
 async function syncWithCloud(manual){
@@ -813,13 +815,13 @@ async function syncWithCloud(manual){
       await pushCloudDirty(false);
     } else {
       cloudState = 'ok';
-      setSaveBadge('ok', 'Cloud synced ' + timeHM());
+      setSaveBadge('ok', 'Synced ' + timeHM());
       updateCloudUI(manual ? 'Synced with cloud at ' + timeHM() + '.' : '');
     }
     updateStorageDescription();
   }catch(e){
     cloudState = 'offline';
-    setSaveBadge('warn', 'Saved locally (offline)');
+    setSaveBadge('warn', 'Offline');
     if(manual) updateCloudUI('Could not reach cloud sync right now. Progress is safely saved in this browser.');
   }
 }
@@ -869,15 +871,15 @@ function save(scope, idx, immediate){
     if(immediate){
       pushCloudDirty(false);
     } else {
-      setSaveBadge('ok', 'Saved · syncing...');
+      setSaveBadge('ok', 'Syncing...');
       cloudTimer = setTimeout(() => pushCloudDirty(false), 1800);
     }
   } else if(serverMode){
     setSaveBadge('ok', 'Saving...');
   } else if(ok){
-    setSaveBadge(location.protocol === 'file:' ? 'warn' : 'ok', (cloudKey ? 'Cloud synced ' : 'Saved ') + timeHM());
+    setSaveBadge(location.protocol === 'file:' ? 'warn' : 'ok', (cloudKey ? 'Synced ' : 'Saved ') + timeHM());
   } else {
-    setSaveBadge('err', 'Storage blocked');
+    setSaveBadge('err', 'Save error');
   }
 }
 function consumeSyncHash(){
@@ -909,7 +911,7 @@ async function detectServerAndSync(){
   const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   if(!isLocalHost){
     serverMode = false;
-    if(!cloudKey) setSaveBadge('ok', 'Saved in browser');
+    if(!cloudKey) setSaveBadge('ok', 'Saved');
     updateStorageDescription();
     return;
   }
@@ -932,12 +934,12 @@ async function detectServerAndSync(){
       } else if(S.updatedAt > 0){
         await pushToServer();
       }
-      setSaveBadge('ok', 'Disk sync active');
+      setSaveBadge('ok', 'Disk sync');
     }
     updateStorageDescription();
   }catch(e){
     serverMode = false;
-    if(!cloudKey) setSaveBadge('ok', 'Saved in browser');
+    if(!cloudKey) setSaveBadge('ok', 'Saved');
     updateStorageDescription();
   }
 }
@@ -1869,7 +1871,7 @@ function start(){
   $('#s-cloud-disconnect').onclick = () => {
     setCloudKey('');
     cloudState = 'off';
-    setSaveBadge('ok', 'Saved in browser');
+    setSaveBadge('ok', 'Saved');
     updateCloudUI('Disconnected from cloud sync on this device. Local progress stays intact.');
     updateStorageDescription();
   };
