@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FL Class E">
+<meta name="theme-color" content="#005ea2">
+<meta name="robots" content="noindex, nofollow">
+<title>Florida Class E Driver Knowledge Trainer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23005ea2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23ffffff'%3EFL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Crisp exam-sheet aesthetic matching the Civics 2025 Trainer */
+:root{
+  --paper:#eef1f6; --sheet:#ffffff; --subtle:#f6f8fb; --ink:#15233b; --ink-2:#4b5a72; --rule:#cfd6e2;
+  --accent:#005ea2; --accent-ink:#ffffff; --accent-bg:#e5f0fa;
+  --good:#216736; --good-bg:#e2f1e5; --miss:#a8231c; --miss-bg:#f8e4e2; --mark:#7a5200; --mark-bg:#fbefd2;
+  --font-ui:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-q:'Merriweather',Georgia,'Times New Roman',serif;
+  --font-mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1622; --sheet:#162132; --subtle:#1b293e; --ink:#e7ecf4; --ink-2:#a3b0c4; --rule:#2c3c55;
+    --accent:#73b3e7; --accent-ink:#0b1420; --accent-bg:#19304a;
+    --good:#86d49b; --good-bg:#17382a; --miss:#f29b94; --miss-bg:#3d1c1c; --mark:#f0c060; --mark-bg:#3a2e12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1622; --sheet:#162132; --subtle:#1b293e; --ink:#e7ecf4; --ink-2:#a3b0c4; --rule:#2c3c55;
+  --accent:#73b3e7; --accent-ink:#0b1420; --accent-bg:#19304a;
+  --good:#86d49b; --good-bg:#17382a; --miss:#f29b94; --miss-bg:#3d1c1c; --mark:#f0c060; --mark-bg:#3a2e12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.5;margin:0}
+.app{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:0 56px;display:flex;flex-direction:column;gap:20px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding-left:1.25em}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:14px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.brand-main{min-width:0;width:100%;display:flex;flex-direction:column;gap:4px}
+.brand-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:24px}
+.form-no,.label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.save-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--subtle);border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.save-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good);flex:0 0 auto}
+.pass-pill{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:500;white-space:nowrap}
+.switch-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:36px;white-space:nowrap}
+.switch-link:hover{background:var(--accent-bg);border-color:var(--accent)}
+h1{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+
+select,input[type=text],textarea{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-height:42px;max-width:100%}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:440px){
+  .tabs{gap:0;justify-content:space-between}
+  .tabs button{padding:10px 7px;font-size:13px}
+  .switch-link{padding:4px 10px;min-height:30px;font-size:12px}
+}
+
+main{display:flex;flex-direction:column;gap:20px}
+.panel{display:flex;flex-direction:column;gap:16px}
+[hidden]{display:none!important}
+.row{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center}
+.row > *{min-width:0}
+#f-topic{max-width:min(100%,290px);text-overflow:ellipsis}
+.note{font-size:14px;color:var(--ink-2);max-width:68ch}
+
+.progress{display:flex;flex-direction:column;gap:6px}
+.bar{height:10px;background:var(--rule);border-radius:3px;position:relative;overflow:hidden;display:flex}
+.bar span{display:block;height:100%;transition:width .25s ease}
+.bar .seg-known{background:var(--good)}
+.bar .seg-learn{background:#d4941e}
+.bar .seg-miss{background:var(--miss)}
+.progress .label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:16px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.head-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.trap-badge{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--mark-bg);color:var(--mark);font-weight:600}
+.pips{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);white-space:nowrap}
+.pip{width:8px;height:8px;border-radius:50%;border:1px solid var(--rule);background:transparent;display:inline-block}
+.pip.on{background:var(--good);border-color:var(--good)}
+.pip.miss{background:var(--miss);border-color:var(--miss)}
+
+.q-visual{display:flex;justify-content:center;align-items:center;padding:12px;background:var(--subtle);border:1px solid var(--rule);border-radius:6px}
+.q-visual svg{width:118px;height:118px;display:block}
+.q-visual.wide svg{width:220px;height:108px}
+.sheet .q{font-family:var(--font-q);font-size:clamp(18px,4.4vw,22px);line-height:1.4;text-wrap:pretty}
+
+/* Multiple choice option buttons */
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;text-align:left;background:var(--sheet);border:1.5px solid var(--rule);border-radius:6px;padding:13px 14px;min-height:52px;font-size:15.5px;line-height:1.4;transition:border-color .12s,background .12s}
+.choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-bg)}
+.choice:disabled{cursor:default}
+.choice .key{font-family:var(--font-mono);font-size:13px;font-weight:700;width:28px;height:28px;border-radius:4px;border:1px solid var(--rule);background:var(--subtle);display:flex;align-items:center;justify-content:center;color:var(--ink-2);margin-top:1px}
+.choice.selected{border-color:var(--accent);background:var(--accent-bg)}
+.choice.selected .key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.choice.correct{border-color:var(--good);background:var(--good-bg);color:var(--ink)}
+.choice.correct .key{background:var(--good);border-color:var(--good);color:#ffffff}
+.choice.wrong{border-color:var(--miss);background:var(--miss-bg);color:var(--ink)}
+.choice.wrong .key{background:var(--miss);border-color:var(--miss);color:#ffffff}
+.choice.dim{opacity:.62}
+
+.feedback{padding:13px 15px;border-radius:6px;border:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.feedback.good{background:var(--good-bg);border-color:var(--good)}
+.feedback.miss{background:var(--miss-bg);border-color:var(--miss)}
+.feedback .fb-head{font-weight:700;font-size:15px}
+.feedback.good .fb-head{color:var(--good)}
+.feedback.miss .fb-head{color:var(--miss)}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--sheet);border-radius:4px;padding:11px 16px;min-height:46px;font-weight:600;font-size:15px;flex:1 1 130px;text-align:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.btn.miss{background:var(--miss-bg);border-color:var(--miss);color:var(--miss)}
+.btn.quiet{border-color:var(--rule);font-weight:500;flex:0 0 auto;padding:9px 13px;min-height:42px;font-size:14px}
+.btn.sm{padding:6px 11px;min-height:36px;font-size:13px;flex:0 0 auto}
+.btn:disabled{opacity:.5;cursor:default}
+
+.kbd-hint{display:none;font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
+@media (pointer: fine){.kbd-hint{display:block}}
+kbd{font-family:var(--font-mono);font-size:11px;padding:1px 5px;border:1px solid var(--rule);border-radius:3px;background:var(--subtle)}
+
+.tally{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:var(--sheet)}
+.tally div,.tally button{padding:11px 12px;display:flex;flex-direction:column;gap:2px;border:0;border-left:1px solid var(--rule);background:transparent;text-align:left;min-width:0}
+.tally div:first-child,.tally button:first-child{border-left:0}
+.tally button:hover{background:var(--subtle)}
+.tally b{font-family:var(--font-mono);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.tally .c-good b{color:var(--good)}
+.tally .c-mark b{color:var(--mark)}
+.tally .c-miss b{color:var(--miss)}
+@media (max-width:520px){
+  .tally{grid-template-columns:repeat(2,1fr)}
+  .tally > :nth-child(3){border-left:0;border-top:1px solid var(--rule)}
+  .tally > :nth-child(4){border-top:1px solid var(--rule)}
+}
+
+.card{background:var(--sheet);border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:12px}
+.verdict{font-family:var(--font-q);font-size:23px;line-height:1.3}
+.verdict.pass{color:var(--good)} .verdict.fail{color:var(--miss)} .verdict.mid{color:var(--accent)}
+
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:7px 13px;min-height:38px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.subtabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* Signs Gallery */
+.sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.sign-card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.sign-card.quiz-card{cursor:pointer}
+.sign-card.quiz-card:hover{border-color:var(--accent)}
+.sign-card .art{display:flex;justify-content:center;align-items:center;height:108px;background:var(--subtle);border-radius:4px;padding:8px}
+.sign-card .art svg{max-width:100%;max-height:94px}
+.sign-card .sname{font-weight:700;font-size:14.5px;line-height:1.25}
+.sign-card .srule{font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.sign-card .smeta{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.tap-reveal{font-family:var(--font-mono);font-size:12px;color:var(--accent);padding:8px 0;text-align:center;border-top:1px dashed var(--rule)}
+
+/* Cheat sheet */
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cheat-card{background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:15px 16px;display:flex;flex-direction:column;gap:10px}
+.cheat-card.warn{border-top-color:var(--miss)}
+.cheat-card.good{border-top-color:var(--good)}
+.cheat-card h2{font-size:15px;font-weight:700}
+.cheat-table{width:100%;border-collapse:collapse;font-size:14px}
+.cheat-table td{padding:6px 4px;border-top:1px solid var(--rule);vertical-align:top}
+.cheat-table tr:first-child td{border-top:0}
+.cheat-table td:first-child{font-weight:600;width:44%;padding-right:10px}
+.cheat-table .num{font-family:var(--font-mono);font-weight:600;color:var(--accent)}
+.cheat-list{display:flex;flex-direction:column;gap:6px;font-size:14px;padding-left:1.15em}
+
+/* Mastery / Topic bars */
+.criteria{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0}
+.criteria li{display:flex;align-items:flex-start;gap:9px;font-size:14px}
+.crit-mark{font-family:var(--font-mono);font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;flex:0 0 auto;margin-top:2px}
+.crit-mark.done{background:var(--good-bg);color:var(--good)}
+.crit-mark.todo{background:var(--subtle);color:var(--ink-2);border:1px solid var(--rule)}
+.topic-list{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--sheet)}
+.topic-row{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;padding:12px 14px;border-top:1px solid var(--rule)}
+.topic-row:first-child{border-top:0}
+.topic-name{font-size:14px;font-weight:600}
+.topic-meta{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;margin-top:3px}
+.topic-bar{height:6px;background:var(--rule);border-radius:2px;overflow:hidden;display:flex;margin-top:6px}
+.topic-bar span{display:block;height:100%}
+
+/* Review list in mock exam */
+.rev-item{border-top:1px solid var(--rule);padding:14px 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.rev-item:first-child{border-top:0;padding-top:0}
+.rev-q{font-weight:600;font-size:15px}
+.rev-bad{color:var(--miss)}
+.rev-ok{color:var(--good);font-weight:600}
+
+.hist{font-family:var(--font-mono);font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:5px;list-style:none;padding:0}
+.src{font-size:12px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:5px}
+.timer-pill{font-family:var(--font-mono);font-size:12px;padding:3px 9px;border-radius:4px;background:var(--subtle);border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.timer-pill.low{background:var(--miss-bg);border-color:var(--miss);color:var(--miss);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-main">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div class="form-no">FLHSMV Class E · Handbook rev. 08/2023</div>
+          <a class="switch-link" href="../" title="Switch to Citizenship Interview Trainer">&larr; Civics 2025</a>
+        </div>
+        <h1>Florida Driver Knowledge Trainer</h1>
+        <div class="brand-pills">
+          <span class="save-pill" id="save-pill"><span class="dot"></span><span id="save-text">Saved locally</span></span>
+          <span class="pass-pill">50 Qs · 40/50 (80%) to Pass</span>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="practice" id="t-practice">Practice</button>
+      <button role="tab" data-tab="exam" id="t-exam">50-Q Exam</button>
+      <button role="tab" data-tab="signs" id="t-signs">Signs</button>
+      <button role="tab" data-tab="cheat" id="t-cheat">Cheat Sheet</button>
+      <button role="tab" data-tab="mastery" id="t-mastery">Mastery</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PRACTICE TAB -->
+    <section class="panel" id="p-practice" role="tabpanel" aria-labelledby="t-practice">
+      <div class="progress">
+        <div class="bar" aria-hidden="true">
+          <span class="seg-known" id="bar-known"></span>
+          <span class="seg-learn" id="bar-learn"></span>
+          <span class="seg-miss" id="bar-miss"></span>
+        </div>
+        <div class="label"><span id="prog-known"></span><span id="prog-seen"></span></div>
+      </div>
+      <div class="row">
+        <select id="f-mode" aria-label="Question filter">
+          <option value="all">All 100 questions</option>
+          <option value="unmastered">Unmastered only</option>
+          <option value="missed">Missed only</option>
+          <option value="new">New only</option>
+          <option value="traps">Must-Know Traps (58)</option>
+        </select>
+        <select id="f-topic" aria-label="Topic filter"></select>
+      </div>
+      <div class="sheet" id="practice-sheet" aria-live="polite"></div>
+      <p class="kbd-hint">Shortcuts: <kbd>1</kbd>-<kbd>4</kbd> choose answer · <kbd>Enter</kbd> or <kbd>Space</kbd> next question</p>
+      <p class="note">Answer choices shuffle automatically so you memorize the rule, not the letter. Two correct answers in a row marks a question Mastered (Level 2 of 3); a miss resets it to Level 0 so it returns quickly.</p>
+    </section>
+
+    <!-- 50-QUESTION MOCK EXAM TAB -->
+    <section class="panel" id="p-exam" role="tabpanel" aria-labelledby="t-exam" hidden>
+      <div id="exam-body" class="panel"></div>
+    </section>
+
+    <!-- SIGNS VISUAL GALLERY TAB -->
+    <section class="panel" id="p-signs" role="tabpanel" aria-labelledby="t-signs" hidden>
+      <div class="row" style="justify-content:space-between">
+        <div class="subtabs" id="sign-cats" role="group" aria-label="Sign category"></div>
+        <button class="btn quiet sm" id="sign-quiz-toggle" type="button">Flashcard mode: OFF</button>
+      </div>
+      <p class="note" id="sign-hint">Scan every official Florida sign shape, color, signal, and pavement line. Turn on Flashcard mode to hide names and tap cards to test yourself.</p>
+      <div class="sign-grid" id="sign-grid"></div>
+    </section>
+
+    <!-- CHEAT SHEET TAB -->
+    <section class="panel" id="p-cheat" role="tabpanel" aria-labelledby="t-cheat" hidden>
+      <p class="note">Every testable Florida number, distance, sign color, and trap rule from the Official Florida Driver License Handbook (rev. 08/2023) on one screen.</p>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h2>Speed Limits &amp; Stopping Physics</h2>
+          <table class="cheat-table">
+            <tr><td>School zone</td><td class="num">20 MPH</td></tr>
+            <tr><td>Municipal / Business / Residential</td><td class="num">30 MPH</td></tr>
+            <tr><td>Streets &amp; Highways (unless posted)</td><td class="num">55 MPH</td></tr>
+            <tr><td>Limited Access / Interstate max</td><td class="num">70 MPH (never higher)</td></tr>
+            <tr><td>Minimum on 70 MPH highway</td><td class="num">50 MPH</td></tr>
+            <tr><td>2x speed -> impact &amp; braking</td><td class="num">4x greater</td></tr>
+            <tr><td>3x speed -> impact &amp; braking</td><td class="num">9x greater</td></tr>
+            <tr><td>4x speed -> impact &amp; braking</td><td class="num">16x greater</td></tr>
+          </table>
+        </div>
+
+        <div class="cheat-card">
+          <h2>Key Distances &amp; Headlights</h2>
+          <table class="cheat-table">
+            <tr><td>Safe following distance</td><td class="num">4 seconds minimum</td></tr>
+            <tr><td>Turn signal before turning</td><td class="num">100 ft minimum</td></tr>
+            <tr><td>Passing a bicyclist clearance</td><td class="num">3 ft minimum</td></tr>
+            <tr><td>Dim high beams (oncoming car)</td><td class="num">500 ft</td></tr>
+            <tr><td>Dim high beams (following car)</td><td class="num">300 ft</td></tr>
+            <tr><td>Low / High beam visibility</td><td class="num">150 ft / 450 ft</td></tr>
+            <tr><td>Rain, fog, smoke, wipers ON</td><td class="num">Low beams ON (no parking lights)</td></tr>
+            <tr><td>Return from pass before oncoming</td><td class="num">200 ft (see tires in mirror)</td></tr>
+            <tr><td>No pass near intersection/bridge/RR</td><td class="num">100 ft (hills/curves &lt;500 ft view)</td></tr>
+            <tr><td>Following a responding fire truck</td><td class="num">500 ft minimum</td></tr>
+            <tr><td>Projecting load &gt;4 ft past rear</td><td class="num">18" red flags (day) / red lamps 500 ft (night)</td></tr>
+          </table>
+        </div>
+
+        <div class="cheat-card warn">
+          <h2>Parking Distances &amp; Hill Wheels</h2>
+          <table class="cheat-table">
+            <tr><td>Max distance from curb</td><td class="num">12 inches</td></tr>
+            <tr><td>Fire hydrant</td><td class="num">15 ft</td></tr>
+            <tr><td>Intersection / Fire station entrance</td><td class="num">20 ft</td></tr>
+            <tr><td>Stop sign / Traffic signal / Mailbox (8am-6pm)</td><td class="num">30 ft</td></tr>
+            <tr><td>Railroad crossing</td><td class="num">50 ft (do not stop within 15 ft)</td></tr>
+            <tr><td>Uphill WITH curb</td><td class="num">Turn wheels AWAY (left)</td></tr>
+            <tr><td>Uphill WITHOUT curb</td><td class="num">Turn wheels RIGHT</td></tr>
+            <tr><td>Downhill (curb or no curb)</td><td class="num">Turn wheels RIGHT (to curb)</td></tr>
+            <tr><td>Manual gear on hill</td><td class="num">Reverse (down) / 1st (up)</td></tr>
+          </table>
+        </div>
+
+        <div class="cheat-card warn">
+          <h2>School Bus &amp; Move Over Law (Top Traps!)</h2>
+          <ul class="cheat-list">
+            <li><strong>Two-lane OR paved multi-lane road:</strong> BOTH directions MUST stop for a stopped school bus. Painted lines and paved center turn lanes do NOT count as barriers.</li>
+            <li><strong>Divided highway (raised barrier OR 5+ ft unpaved median):</strong> Same-direction traffic MUST stop; opposite direction may proceed with caution.</li>
+            <li><strong>Move Over Law:</strong> Covers emergency, tow, sanitation, utility, construction, AND disabled vehicles displaying hazards, flares, or persons visible.</li>
+            <li><strong>Move Over action:</strong> Multi-lane: vacate adjacent lane (or slow <strong>20 MPH below limit</strong>). Two-lane: slow <strong>20 MPH below limit</strong> (or <strong>5 MPH</strong> if limit is 20 MPH or less).</li>
+            <li><strong>Power-out traffic signal:</strong> Treat as a 4-way STOP (first arrived goes; tie yields to RIGHT).</li>
+            <li><strong>Red reflectors facing you:</strong> WRONG WAY! Turn around or get into right lane immediately.</li>
+          </ul>
+        </div>
+
+        <div class="cheat-card">
+          <h2>Alcohol, Points &amp; Insurance</h2>
+          <table class="cheat-table">
+            <tr><td>Affected FIRST by alcohol</td><td class="num">Judgment (no one drives safely)</td></tr>
+            <tr><td>DUI BAL limit (21+ / Under 21)</td><td class="num">0.08% / 0.02% (6 mo susp.)</td></tr>
+            <tr><td>DUI stays on Florida record</td><td class="num">75 years</td></tr>
+            <tr><td>Implied Consent refusal</td><td class="num">1 yr (1st) / 18 mo + misd. (2nd)</td></tr>
+            <tr><td>Points: 12 in 12 mo / 18 in 18 mo / 24 in 36 mo</td><td class="num">30 days / 3 mo / 1 year</td></tr>
+            <tr><td>Minor (&lt;18) 6+ pts in 12 mo</td><td class="num">1 yr Business Purposes Only</td></tr>
+            <tr><td>No-Fault insurance minimum</td><td class="num">$10k PIP + $10k PDL</td></tr>
+            <tr><td>Insurance suspension reinstatement</td><td class="num">$150-$500 (no hardship license)</td></tr>
+            <tr><td>Hit-and-run (injury or death)</td><td class="num">Felony + 3-yr min revocation</td></tr>
+            <tr><td>Self-report crash to FLHSMV</td><td class="num">Within 10 days (if no officer report)</td></tr>
+          </table>
+        </div>
+
+        <div class="cheat-card good">
+          <h2>Emergencies, Belts &amp; Licensing</h2>
+          <ul class="cheat-list">
+            <li><strong>ABS braking:</strong> Press hard, HOLD steady, steer (never pump). <strong>Conventional:</strong> Pump brakes.</li>
+            <li><strong>Skid / Hydroplane:</strong> Foot off gas, no brakes if possible, steer in direction of skid.</li>
+            <li><strong>Tire blowout:</strong> Foot off gas, DO NOT brake at first, steer straight, slow gradually, brake softly once controlled.</li>
+            <li><strong>Right wheels off pavement:</strong> Foot off gas, steer straight, brake lightly, return slowly when clear.</li>
+            <li><strong>Stalled on RR tracks:</strong> Exit immediately; run 45 degrees away from tracks TOWARD the train.</li>
+            <li><strong>Child seats:</strong> Under 4 = car seat; ages 4-5 = car seat or booster; under 13 = rear seat. Driver is cited for any unbelted passenger under 18.</li>
+            <li><strong>Hand signals (left arm):</strong> Straight out = Left; Up = Right; Down = Slow/Stop.</li>
+            <li><strong>Learner's permit:</strong> Licensed driver 21+ in closest right front seat; daylight first 3 mo, then until 10 PM. Under 18 needs 12 mo + 50 hrs (10 night).</li>
+            <li><strong>Minor curfews:</strong> Age 16 barred 11 PM-6 AM; Age 17 barred 1 AM-5 AM (unless work or 21+ licensed driver).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASTERY & SETTINGS TAB -->
+    <section class="panel" id="p-mastery" role="tabpanel" aria-labelledby="t-mastery" hidden>
+      <div id="mastery-body" class="panel"></div>
+    </section>
+
+    <footer class="src">
+      <span>Source: Official Florida Driver License Handbook (FLHSMV, rev. 08/2023) &amp; Study Guide (84 official topics + visual MUTCD signs).</span>
+      <span>Progress saves automatically in this browser. Add to Home Screen on iPhone for full-screen practice.</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const TOPICS = ["Road Signs & Signals", "Pavement Markings & Lanes", "Right-of-Way & Intersections", "Speed, Following & Safe Driving", "Parking, Turns & Expressways", "Sharing the Road & Emergencies", "Alcohol, Points, Insurance & Licensing"];
+const QUESTIONS = [{"id": 1, "s": 0, "svg": "stop", "trap": false, "q": "Which shape and color are exclusively reserved for a STOP sign?", "choices": ["Red octagon (8-sided)", "Red inverted triangle (3-sided)", "Red vertical rectangle (4-sided)", "Yellow diamond (4-sided)"], "a": 0, "exp": "An 8-sided red octagon is used exclusively for STOP signs so drivers recognize it immediately from any angle or in poor visibility (FL Handbook p. 46-47)."}, {"id": 2, "s": 0, "svg": "yield", "trap": false, "q": "What does this inverted red-and-white triangular sign require you to do?", "choices": ["Come to a complete stop even if no traffic is nearby", "Slow down and give crossing traffic the right-of-way", "Merge into the left lane before the next intersection", "Turn right only when the traffic light turns green"], "a": 1, "exp": "A YIELD sign means slow down and yield right-of-way to crossing vehicles and pedestrians. If clear, you may proceed slowly without stopping (FL Handbook p. 47)."}, {"id": 3, "s": 0, "svg": "school_zone", "trap": true, "q": "What does a fluorescent yellow-green, five-sided (pentagon) sign indicate?", "choices": ["Road construction or maintenance zone ahead", "Public recreation or historical park area", "School zone or school crossing ahead", "Highway-railroad grade crossing ahead"], "a": 2, "exp": "Fluorescent yellow-green marks high-emphasis school, pedestrian, and bicycling warnings; the 5-sided pentagon warns of a school zone or school crossing (FL Handbook p. 46, 57)."}, {"id": 4, "s": 0, "svg": "no_passing", "trap": true, "q": "What does a yellow pennant-shaped sign posted on the left side of a two-lane road mean?", "choices": ["Yield right-of-way to oncoming vehicles ahead", "No Passing Zone begins at this location", "Slow-moving agricultural vehicles ahead", "Two-way highway narrows to one lane ahead"], "a": 1, "exp": "The yellow pennant marks the start of a No Passing Zone on two-lane roads and is placed on the left so passing drivers see it clearly (FL Handbook p. 48)."}, {"id": 5, "s": 0, "svg": "rr_advance", "trap": true, "q": "What does a round yellow sign with a black 'X' and the letters 'RR' warn you about?", "choices": ["A highway rest area is located one mile ahead", "A railroad crossing is ahead; prepare to stop", "A multi-lane roundabout intersection is ahead", "A rural residential speed zone begins ahead"], "a": 1, "exp": "The round yellow Advance Warning sign is usually the first warning of a highway-railroad crossing. Slow down and be ready to stop (FL Handbook p. 56)."}, {"id": 6, "s": 0, "svg": "rr_crossbuck", "trap": false, "q": "How must you treat a white X-shaped Railroad Crossbuck sign at an ungated crossing?", "choices": ["As a yield sign; always yield to approaching trains", "As a caution sign where trains yield to highway traffic", "As a full stop sign for passenger vehicles only", "As an optional warning unless red lights are flashing"], "a": 0, "exp": "Railroad Crossbuck signs act as yield signs; you must yield right-of-way to trains. If a train is approaching, stop at least 15 feet from the tracks (FL Handbook p. 56)."}, {"id": 7, "s": 0, "svg": "work_zone", "trap": true, "q": "What do ORANGE traffic signs indicate on Florida roadways?", "choices": ["Motorist services such as fuel, food, and lodging", "State parks, scenic areas, and historic sites", "Construction and maintenance work zone warnings", "Regulatory rules such as speed limits and turns"], "a": 2, "exp": "Orange signs warn of road construction and maintenance zones. Speeding fines are doubled in active work zones and school zones (FL Handbook p. 29, 46, 54)."}, {"id": 8, "s": 0, "trap": false, "q": "In Florida's sign color system, what do BLUE signs and BROWN signs indicate?", "choices": ["Blue: motorist services/disabled parking; Brown: parks and recreation", "Blue: regulatory speed limits; Brown: construction and road work", "Blue: school crossings; Brown: directional highway exits", "Blue: emergency detours; Brown: truck weigh stations"], "a": 0, "exp": "Green = guide/directions; Blue = driver services (gas, food, hospitals) and disabled parking; Brown = public recreation, parks, cultural, and historical sites (FL Handbook p. 46)."}, {"id": 9, "s": 0, "svg": "divided_ends", "trap": true, "q": "What does this yellow diamond warning sign indicate?", "choices": ["Divided highway begins 350 to 500 feet ahead", "Divided highway ends ahead; two-way traffic begins", "Two highway lanes merge from the left ahead", "Narrow one-lane bridge with limited clearance ahead"], "a": 1, "exp": "With the median bump at the TOP, Divided Highway Ends 350 to 500 feet ahead and becomes two-way traffic. Keep to the right (FL Handbook p. 49)."}, {"id": 10, "s": 0, "svg": "merging", "trap": false, "q": "What does this yellow diamond warning sign alert you to?", "choices": ["Merging traffic entering from another lane ahead", "Sharp right curve requiring reduced speed ahead", "Two-way crossroad intersecting from both sides", "Right lane ends and turns into a bike lane"], "a": 0, "exp": "Merging Traffic warns that another lane of traffic joins your roadway ahead. Watch for entering vehicles and adjust speed or yield as needed (FL Handbook p. 49)."}, {"id": 11, "s": 0, "svg": "lane_ends", "trap": false, "q": "What does this yellow warning sign tell drivers to expect ahead?", "choices": ["Passing is allowed on the right shoulder ahead", "The right lane ends; traffic must merge left", "A divided highway median starts just ahead", "A winding section with sharp left curves ahead"], "a": 1, "exp": "Reduction of Lanes warns that the right lane ends ahead and traffic must merge left. Drivers in the left lane should allow smooth merging (FL Handbook p. 49)."}, {"id": 12, "s": 0, "svg": "slippery", "trap": false, "q": "When you see this warning sign in wet weather, what should you do?", "choices": ["Pump your brakes while keeping the posted speed", "Slow down and avoid sudden braking or sharp turns", "Shift into neutral until the pavement dries", "Move onto the shoulder to get better tire grip"], "a": 1, "exp": "Slippery Surface warns that the road gets slick when wet. Drive slowly, do not speed up or brake quickly, and make turns slowly (FL Handbook p. 50)."}, {"id": 13, "s": 0, "svg": "do_not_enter", "trap": false, "q": "What does this red-and-white regulatory sign mean?", "choices": ["Come to a stop and proceed when the road clears", "No parking or standing on the roadway pavement", "Do Not Enter; traffic flows against you here", "Road closed to commercial trucks and trailers"], "a": 2, "exp": "DO NOT ENTER is posted on one-way streets and exit ramps where you may not enter. Proceeding past it puts you head-on against oncoming traffic (FL Handbook p. 47)."}, {"id": 14, "s": 0, "svg": "no_u_turn", "trap": false, "q": "On a regulatory sign, what does a red circle with a red diagonal slash across a black symbol mean?", "choices": ["Proceed cautiously during daylight hours only", "The action shown by the symbol is not allowed", "The action is permitted only for local traffic", "A temporary work-zone detour begins ahead"], "a": 1, "exp": "A red circle with a red slash is the universal NO symbol indicating what you are prohibited from doing, such as No U-Turn or No Right Turn (FL Handbook p. 47-48)."}, {"id": 15, "s": 0, "svg": "slow_moving", "trap": true, "q": "Which vehicles must display this fluorescent orange triangle with a red border on the rear?", "choices": ["School buses stopping at railroad crossings", "Farm or slow vehicles traveling under 25 MPH", "Construction trucks traveling under 45 MPH", "Passenger cars towing trailers over 3,000 lbs"], "a": 1, "exp": "Slow-moving farm vehicles designed for speeds under 25 MPH must display this emblem on the rear on public roads (never on interstates) (FL Handbook p. 89)."}, {"id": 16, "s": 0, "trap": true, "q": "What must you do when approaching a FLASHING RED traffic light?", "choices": ["Slow down and roll through if no cars appear", "Come to a full stop, then proceed when safe", "Yield only to vehicles approaching from the left", "Stop and wait until the light turns solid green"], "a": 1, "exp": "Treat a flashing red light exactly like a STOP sign: come to a complete stop and proceed only when the way is safe (FL Handbook p. 52)."}, {"id": 17, "s": 0, "trap": true, "q": "What does a FLASHING YELLOW traffic light require you to do?", "choices": ["Come to a complete stop before the crosswalk", "Accelerate to clear the intersection quickly", "Slow down and proceed through with caution", "Turn left only from the center turning lane"], "a": 2, "exp": "A flashing yellow light warns of a dangerous intersection or hazard ahead (such as a school crossing or sharp curve). Slow down and proceed with caution (FL Handbook p. 52)."}, {"id": 18, "s": 0, "svg": "flashing_yellow_arrow", "trap": true, "q": "What does a FLASHING YELLOW LEFT ARROW mean at a traffic signal?", "choices": ["Left turns are prohibited until a green arrow lights", "Oncoming traffic has a red light; turn immediately", "Left turns are allowed after yielding to oncoming traffic", "Stop completely and treat it as a four-way stop"], "a": 2, "exp": "A flashing yellow arrow allows left turns, but oncoming traffic has a green light. You must yield to oncoming vehicles and pedestrians first (FL Handbook p. 52)."}, {"id": 19, "s": 0, "trap": true, "q": "What may you do when a GREEN ARROW shows at the same time as a steady RED traffic light?", "choices": ["Wait for the red light to turn off before moving", "Turn in the arrow's direction from the proper lane", "Continue straight ahead or turn in any direction", "Treat the signal as broken and stop completely"], "a": 1, "exp": "A green arrow with a red light lets you turn in the direction of the arrow if you are in the proper lane, after yielding to vehicles and pedestrians still in the intersection (FL Handbook p. 52)."}, {"id": 20, "s": 0, "svg": "lane_red_x", "trap": false, "q": "On a road with overhead reversible lane signals, what does a steady RED X above a lane mean?", "choices": ["The lane is reserved for carpool vehicles only", "The lane is preparing to open in your direction", "Never drive in that lane; it is closed to you", "Stop in that lane until the green arrow appears"], "a": 2, "exp": "Overhead lane signals: Red X = never drive in that lane; Yellow X = signal is about to turn red; Green Arrow = lane is open for your direction (FL Handbook p. 53)."}, {"id": 21, "s": 1, "svg": "mark_white_lines", "trap": false, "q": "What does a single BROKEN WHITE line between lanes indicate?", "choices": ["Opposite-direction traffic; passing is permitted", "Same-direction traffic; lane changes allowed when safe", "Same-direction traffic; lane changes are prohibited", "Exclusive bicycle lane separated from motor traffic"], "a": 1, "exp": "White lane lines separate traffic moving in the same direction. A single broken white line may be crossed to change lanes when safe (FL Handbook p. 43)."}, {"id": 22, "s": 1, "svg": "mark_double_yellow", "trap": true, "q": "What does a DOUBLE SOLID YELLOW center line mean on a two-way roadway?", "choices": ["No passing in either direction (left turns allowed)", "Passing is allowed during daylight hours only", "Same-direction lanes where no lane change is allowed", "Passing is banned only for commercial trucks"], "a": 0, "exp": "Double solid yellow lines forbid passing from either direction. You may still cross them safely to make a left turn or briefly overtake a bicyclist/pedestrian (FL Handbook p. 43-44)."}, {"id": 23, "s": 1, "svg": "mark_white_lines", "trap": true, "q": "What does a DOUBLE SOLID WHITE line between lanes mean?", "choices": ["Passing is permitted when no oncoming cars appear", "Crossing the lines or changing lanes is prohibited", "You may cross freely to enter a right-turn lane", "It marks the outer right shoulder of a highway"], "a": 1, "exp": "Double solid white lines separate lanes moving in the same direction where changing lanes or crossing is not allowed (FL Handbook p. 43)."}, {"id": 24, "s": 1, "svg": "mark_double_yellow", "trap": true, "q": "When double yellow center lines are SOLID on your side and BROKEN on the opposite side, what is the rule?", "choices": ["You may pass if you can see 500 feet ahead", "Passing is NOT permitted from your lane", "Neither direction is permitted to pass here", "Your travel lane is ending 300 feet ahead"], "a": 1, "exp": "When the solid yellow line is on the right ('your side'), passing is prohibited in your lane (you may still turn left or safely pass a bicyclist). Passing is allowed only when the broken line is on your side (FL Handbook p. 44)."}, {"id": 25, "s": 1, "trap": true, "q": "What does it mean if you see RED reflectors on the lane lines facing you at night?", "choices": ["An active work zone starts 500 feet ahead", "You are going the WRONG WAY; turn around immediately", "A railroad grade crossing lies immediately ahead", "The roadway is transitioning into a toll lane"], "a": 1, "exp": "Red reflectors facing you ALWAYS mean you are facing oncoming traffic the wrong way. On lane lines, get into the right lane or turn around immediately; on ramp edge lines, pull over and turn around safely (FL Handbook p. 69)."}, {"id": 26, "s": 1, "trap": false, "q": "How may drivers legally use a shared two-way center lane on a three-lane or five-lane highway?", "choices": ["For overtaking slow vehicles during rush hour", "For making left turns from either direction only", "As a regular through-travel lane in heavy traffic", "For brief stops while picking up passengers"], "a": 1, "exp": "A two-way center lane is shared exclusively for left turns from either direction and must never be used for passing or through driving (FL Handbook p. 45, 69)."}, {"id": 27, "s": 1, "trap": false, "q": "On a four-lane two-way highway in Florida, which lanes should you normally drive in?", "choices": ["The left lanes unless preparing to exit right", "Any lane as long as you match the speed limit", "The right lanes, except when overtaking and passing", "The center lanes whenever traffic is light"], "a": 2, "exp": "Drive in the right lane on a two-lane road and in the right lanes on a four-or-more-lane road, except when overtaking and passing. Florida law requires moving out of the left lane when a faster vehicle overtakes you (FL Handbook p. 67-69)."}, {"id": 28, "s": 1, "trap": false, "q": "What do painted 'sharrow' markings (a bicycle with two chevrons above it) mean?", "choices": ["Bicyclists are prohibited from riding in that lane", "Bicyclists may share and use the entire traffic lane", "Motorists must stop whenever a bicycle enters", "The lane is reserved exclusively for mopeds"], "a": 1, "exp": "Sharrows mark shared-use lanes, alerting motorists that bicyclists may legally use the entire lane and discouraging wrong-way cycling (FL Handbook p. 45)."}, {"id": 29, "s": 1, "trap": false, "q": "On a divided highway or one-way street, what colors mark the LEFT edge and RIGHT edge lines?", "choices": ["White on the left edge; yellow on the right edge", "Yellow on the left edge; white on the right edge", "Red on the left edge; white on the right edge", "Yellow on both the left and right edges"], "a": 1, "exp": "A single solid WHITE line marks the right edge of the roadway; a single solid YELLOW line marks the left edge on divided highways and one-way streets (FL Handbook p. 43)."}, {"id": 30, "s": 1, "trap": false, "q": "What does a 'Dynamic Envelope' (white connecting X markings) at a railroad crossing indicate?", "choices": ["A designated bus loading area near the tracks", "A permitted passing zone before the crossing", "The danger zone where vehicles must NOT stop", "A pedestrian crosswalk across the rail lines"], "a": 2, "exp": "White connecting X's mark the train clearance danger zone (dynamic envelope). Never stop inside these markings, as a passing train could strike your vehicle (FL Handbook p. 56)."}, {"id": 31, "s": 2, "trap": true, "q": "When two vehicles arrive at an all-way STOP intersection at approximately the same time, who goes first?", "choices": ["The vehicle on the left proceeds first", "The vehicle on the right proceeds first", "The vehicle turning left proceeds first", "The heavier vehicle proceeds first"], "a": 1, "exp": "At an all-way stop, vehicles go in order of arrival. If two arrive at the same time, each driver must yield to the driver on their RIGHT (FL Handbook p. 47, 62)."}, {"id": 32, "s": 2, "trap": true, "q": "After a full stop at a steady RED light, when may a driver legally turn RIGHT?", "choices": ["Only after the light changes to solid green", "Only when a green right arrow illuminates", "If no NO TURN ON RED sign is posted and the way is clear", "Only on one-way streets during non-rush hours"], "a": 2, "exp": "After a complete stop at a red light (or red arrow), you may turn right if no NO TURN ON RED sign is posted, after yielding to pedestrians and oncoming traffic (FL Handbook p. 51-52)."}, {"id": 33, "s": 2, "trap": true, "q": "When is a LEFT turn on a steady RED traffic light legal in Florida?", "choices": ["Never under any traffic conditions", "From a one-way street onto a one-way street going left", "At any T-intersection when no oncoming cars appear", "Whenever no pedestrians are waiting at the corner"], "a": 1, "exp": "After a complete stop, Florida allows a left turn on red ONLY from a one-way street onto another one-way street moving left (unless a sign prohibits it), after yielding (FL Handbook p. 51-52)."}, {"id": 34, "s": 2, "trap": false, "q": "At an 'open intersection' (no traffic signs or signals), which driver must YIELD the right-of-way?", "choices": ["A driver already traveling on a state highway", "A driver entering a paved road from an unpaved road", "A driver already inside the intersection moving straight", "A driver continuing straight on the paved main road"], "a": 1, "exp": "At an open intersection, yield if a vehicle is already inside, if entering a state highway from a secondary road, if entering a paved road from an unpaved road, or if turning left across traffic (FL Handbook p. 62)."}, {"id": 35, "s": 2, "trap": true, "q": "If a traffic light is completely dark during a power outage with no officer present, how must you proceed?", "choices": ["Drive through slowly if you are on the wider road", "Treat the intersection as a four-way STOP sign", "Treat it as a yield sign without coming to a stop", "Make right turns only until power is restored"], "a": 1, "exp": "When a traffic signal is out of order and no officer is directing traffic, treat the intersection as a four-way stop: stop completely, go in arrival order, or yield right on a tie (FL Handbook p. 51, 79)."}, {"id": 36, "s": 2, "trap": false, "q": "Which rule is CORRECT when driving through a roundabout?", "choices": ["Travel clockwise and yield to entering vehicles", "Travel counter-clockwise and yield to traffic inside", "Stop inside the circle before taking your exit", "Change lanes inside the circle as needed to exit"], "a": 1, "exp": "Roundabouts move counter-clockwise. Yield to traffic already in the roundabout and pedestrians in crosswalks, do not stop or change lanes inside, and signal before exiting (FL Handbook p. 63)."}, {"id": 37, "s": 2, "trap": false, "q": "Before entering a multi-lane roundabout to turn LEFT or make a U-turn, which lane must you choose?", "choices": ["The right lane", "The left lane", "Either lane, then merge left inside the circle", "The outer shoulder lane"], "a": 1, "exp": "Choose your lane BEFORE entering a multi-lane roundabout: use the right lane to go straight or right, and the left lane to go straight, left, or make a U-turn (FL Handbook p. 63)."}, {"id": 38, "s": 2, "trap": false, "q": "When pulling onto a roadway from a driveway, alley, or private road, who has the right-of-way?", "choices": ["Only vehicles approaching from your immediate left", "Pedestrians on the sidewalk, cyclists, and roadway traffic", "Your vehicle, once your front wheels pass the sidewalk", "Only emergency vehicles and public transit buses"], "a": 1, "exp": "Drivers entering from a driveway, alley, or roadside must stop for pedestrians on the sidewalk and yield to all bicyclists and vehicles already on the roadway (FL Handbook p. 62, 88)."}, {"id": 39, "s": 2, "trap": false, "q": "What must you do when a funeral procession's lead vehicle enters an intersection?", "choices": ["Proceed on your green light between procession cars", "Yield until the entire procession clears the intersection", "Honk to alert the procession that your light is green", "Yield only when a police vehicle leads the line"], "a": 1, "exp": "You must yield right-of-way to funeral processions. Once the lead vehicle enters an intersection, the rest may follow through regardless of signals; never cut through them (FL Handbook p. 84)."}, {"id": 40, "s": 2, "trap": false, "q": "When a public transit bus signals to pull back into your lane from a designated pullout bay, what must you do?", "choices": ["Accelerate to get past the bus before it merges", "Yield the right-of-way so the bus can re-enter traffic", "Tap your horn so the bus waits for traffic to clear", "Yield only if the posted speed limit is under 35 MPH"], "a": 1, "exp": "Florida law requires all drivers to yield right-of-way to a same-direction public transit bus signaling to re-enter traffic from a designated pullout bay (FL Handbook p. 88)."}, {"id": 41, "s": 2, "trap": false, "q": "At a Pedestrian Hybrid Beacon (HAWK signal), what does a FLASHING RED light mean?", "choices": ["Stay stopped until the signal goes completely dark", "Stop and wait for a steady green arrow to appear", "Proceed with caution if the crosswalk is clear", "The crossing button has malfunctioned; ignore it"], "a": 2, "exp": "Pedestrian Hybrid Beacon sequence: Dark = go; Flashing yellow = slow down; Steady yellow = prepare to stop; Steady red = stop for pedestrian; Flashing red = proceed with caution if clear (FL Handbook p. 55)."}, {"id": 42, "s": 2, "trap": false, "q": "At a two-way stop sign where opposing vehicles stop and one turns left while the other goes straight, who yields?", "choices": ["The vehicle going straight yields to the turning car", "The turning vehicle yields to the car going straight", "The driver who flashes headlights first proceeds", "The smaller vehicle yields to the larger vehicle"], "a": 1, "exp": "At a two-way stop (and whenever turning left across oncoming lanes), the turning vehicle must yield right-of-way to the vehicle going straight (FL Handbook p. 62)."}, {"id": 43, "s": 3, "trap": true, "q": "Unless otherwise posted, what is Florida's standard speed limit in a municipal, business, or residential area?", "choices": ["20 MPH", "25 MPH", "30 MPH", "35 MPH"], "a": 2, "exp": "Florida standard speed limits (unless posted otherwise): School zones 20 MPH; Municipal/Business/Residential 30 MPH; Streets & Highways 55 MPH; Limited Access Highways 70 MPH (FL Handbook p. 68)."}, {"id": 44, "s": 3, "trap": true, "q": "What is the maximum speed limit on a Florida limited-access highway, and the minimum speed when 70 MPH is posted?", "choices": ["Maximum 65 MPH; minimum 45 MPH", "Maximum 70 MPH; minimum 50 MPH", "Maximum 75 MPH; minimum 55 MPH", "Maximum 70 MPH; no minimum speed limit"], "a": 1, "exp": "In Florida, speed limits are never higher than 70 MPH. When 70 MPH is posted on a highway, the minimum speed limit is 50 MPH (FL Handbook p. 28, 68)."}, {"id": 45, "s": 3, "trap": true, "q": "If you DOUBLE your speed, how much greater is your force of impact? What if you TRIPLE your speed?", "choices": ["Doubling = 2x greater; Tripling = 3x greater", "Doubling = 3x greater; Tripling = 6x greater", "Doubling = 4x greater; Tripling = 9x greater", "Doubling = 4x greater; Tripling = 12x greater"], "a": 2, "exp": "Braking distance and force of impact grow with the square of speed: 2x speed = 4x impact; 3x speed = 9x impact; 4x speed = 16x impact (FL Handbook p. 60, 68)."}, {"id": 46, "s": 3, "trap": true, "q": "Can you receive a traffic citation in Florida for driving TOO SLOWLY?", "choices": ["No; driving below the limit is always lawful", "Yes, if you block or delay normal traffic flow", "Only on residential streets posted at 30 MPH", "Only when driving with hazard lights flashing"], "a": 1, "exp": "Driving so slowly that you block or delay traffic moving at normal safe speeds violates Florida law. Keep right if slower than traffic flow (FL Handbook p. 68)."}, {"id": 47, "s": 3, "trap": true, "q": "What is Florida's recommended minimum safe following distance in favorable weather and traffic?", "choices": ["Two seconds", "Three seconds", "Four seconds", "Six seconds"], "a": 2, "exp": "Maintain at least a FOUR-second following distance in favorable conditions, and increase it in rain, low visibility, heavy loads, or behind motorcycles and trucks (FL Handbook p. 61)."}, {"id": 48, "s": 3, "trap": false, "q": "Before starting your engine, which steps should you complete first?", "choices": ["Wait until moving to adjust your side mirrors", "Adjust seat and mirrors, lock doors, and buckle up", "Turn on high beams and shift into Drive first", "Adjust only the center rearview mirror"], "a": 1, "exp": "Before starting the engine: ensure Park/Neutral, adjust seat and mirrors so you do not have to lean, clear obstructions, lock all doors, and fasten safety belts (FL Handbook p. 59)."}, {"id": 49, "s": 3, "trap": false, "q": "How must you check your blind spots before changing lanes, passing, or turning?", "choices": ["Rely solely on your inside rearview mirror", "Turn your head to look over your shoulder", "Check only your dashboard blind-spot light", "Angle both side mirrors toward the ground"], "a": 1, "exp": "Blind spots are areas near your left and right rear corners that mirrors cannot show. Always turn your head to check them before changing lanes, passing, or turning (FL Handbook p. 60)."}, {"id": 50, "s": 3, "trap": false, "q": "What are the three main categories of distracted driving (all three involved in texting)?", "choices": ["Visual, manual, and cognitive", "Optical, mechanical, and auditory", "Physical, emotional, and environmental", "Speed, fatigue, and weather"], "a": 0, "exp": "Visual (eyes off road), Manual (hands off wheel), and Cognitive (mind off driving). Texting combines all three and is illegal in Florida (FL Handbook p. 34)."}, {"id": 51, "s": 3, "trap": true, "q": "Where does Florida law prohibit using ANY handheld wireless device (even for phone calls)?", "choices": ["Only on interstate highways posted at 70 MPH", "In designated school crossings, school zones, and work zones", "Only in parking garages and residential driveways", "Only for drivers under age 21 with a permit"], "a": 1, "exp": "Texting is illegal everywhere in Florida (3 points), and handheld wireless use is illegal in designated school crossings, school zones, and work zones (3 points) (FL Handbook p. 30, 34)."}, {"id": 52, "s": 3, "trap": false, "q": "If another driver is threatening you or driving aggressively around you (road rage), what should you do?", "choices": ["Make eye contact and hold your lane position", "Slow down, let them pass, and create distance", "Tap your brakes firmly so they back off", "Pull over and step out to resolve the dispute"], "a": 1, "exp": "Remain calm, put distance between you and an aggressive driver, slow down and let them pass, avoid eye contact or gestures, and call *FHP (*347) or 911 if needed (FL Handbook p. 36)."}, {"id": 53, "s": 3, "trap": true, "q": "When driving in daytime rain, fog, or smoke in Florida, which lights MUST you turn on?", "choices": ["Parking lights only so you do not cause glare", "Low-beam headlights (whenever wipers are on)", "High-beam headlights to pierce the fog ahead", "Hazard flashers instead of headlights"], "a": 1, "exp": "Florida requires headlights from sunset to sunrise and whenever windshield wipers are on in rain, fog, or smoke. Always use LOW beams (high beams reflect off fog/rain); parking lights are never a substitute (FL Handbook p. 71-73)."}, {"id": 54, "s": 3, "trap": true, "q": "At night, within how many feet of an ONCOMING car and a vehicle you are FOLLOWING must you dim high beams?", "choices": ["300 feet oncoming; 150 feet following", "500 feet oncoming; 300 feet following", "1,000 feet oncoming; 500 feet following", "200 feet oncoming; 100 feet following"], "a": 1, "exp": "High-yield exam rule: dim high beams to low beams within 500 feet of an oncoming vehicle and within 300 feet when approaching a vehicle from behind (FL Handbook p. 73)."}, {"id": 55, "s": 3, "trap": true, "q": "When a load extends MORE THAN 4 FEET beyond the rear of a vehicle, how must it be marked during daytime?", "choices": ["A 12-inch square white flag on the bumper", "Red flags at least 18 inches square on the load", "An orange reflective cone tied to the rear", "No daytime marker is required under 6 feet"], "a": 1, "exp": "Projecting loads over 4 feet past the rear require 18-inch square red flags by day, and red lamps (visible 500 ft) plus red reflectors from sunset to sunrise or in rain/smoke/fog (FL Handbook p. 42)."}, {"id": 56, "s": 3, "trap": false, "q": "Which statement about Florida bumper height and window tint rules is TRUE?", "choices": ["Bumper height limits are the same for every vehicle", "Bumper height limits vary by vehicle type and net weight", "Mirrored tint is allowed on front side windows", "Stickers are allowed anywhere on the windshield"], "a": 1, "exp": "Bumper height limits depend on car/truck net shipping weight (p. 41). Windshields must be clear safety glass without non-required stickers; side windows cannot be mirrored or reflect >25% light (rear >35%) (FL Handbook p. 38, 41)."}, {"id": 57, "s": 3, "trap": false, "q": "When hauling loose material (dirt, sand, gravel) that could blow onto the road, what is required?", "choices": ["Drive below 45 MPH with hazard flashers active", "Use a close-fitting cover to secure the load", "Spray the load with water prior to departure", "Secure the load only when driving on interstates"], "a": 1, "exp": "You must use a close-fitting cover whenever hauling loads that could fall, shift, or blow onto the roadway (FL Handbook p. 42). Also note: on long trips, take a break every 100 miles or 2 hours to avoid drowsy driving (p. 35)."}, {"id": 58, "s": 4, "trap": true, "q": "How far in advance must you signal before making a left or right turn in Florida?", "choices": ["At least 50 feet before the turn", "At least 100 feet before the turn", "At least 200 feet before the turn", "At least 300 feet before the turn"], "a": 1, "exp": "Florida law requires activating your directional or hand signal at least 100 feet BEFORE turning, and signaling whenever changing lanes or overtaking (FL Handbook p. 20, 69)."}, {"id": 59, "s": 4, "trap": true, "q": "What is the correct left-side arm/hand signal for a RIGHT turn, LEFT turn, and SLOW/STOP?", "choices": ["Up = Left; Straight out = Right; Down = Stop", "Up = Right; Straight out = Left; Down = Slow/Stop", "Up = Slow/Stop; Straight out = Left; Down = Right", "Up = Right; Straight out = Slow/Stop; Down = Left"], "a": 1, "exp": "From the left window: arm straight out = Left turn; arm bent upward = Right turn; arm bent downward = Slow or stop. Never use signals to tell drivers behind you to pass (FL Handbook p. 69)."}, {"id": 60, "s": 4, "trap": true, "q": "When parallel parking on a public street, what is the FARTHEST your wheels may be from the curb?", "choices": ["6 inches", "12 inches", "18 inches", "24 inches"], "a": 1, "exp": "Park parallel to the curb in the direction of traffic with right-hand wheels within 12 inches of the curb or roadway edge, set the parking brake, and remove the keys (FL Handbook p. 65)."}, {"id": 61, "s": 4, "trap": true, "q": "Which way should you turn your front wheels when parking UPHILL WITH a curb?", "choices": ["Away from the curb (to the left)", "Toward the curb (to the right)", "Straight ahead parallel to the curb", "Either way once the parking brake is set"], "a": 0, "exp": "Memory rule ('Up, Up, and Away'): Uphill WITH a curb = turn AWAY from the curb (left). For EVERY other hill case (uphill WITHOUT a curb, or downhill with/without a curb), turn wheels RIGHT / toward the curb (FL Handbook p. 65-66)."}, {"id": 62, "s": 4, "trap": true, "q": "When parking a MANUAL-transmission vehicle on a hill, which gear should you select?", "choices": ["Neutral with the parking brake engaged", "Reverse when downhill; First gear when uphill", "First gear when downhill; Reverse when uphill", "Third gear for both uphill and downhill"], "a": 1, "exp": "Set the parking brake, then place an automatic in Park, or a manual transmission in Reverse (downhill) or First gear (uphill) (FL Handbook p. 65)."}, {"id": 63, "s": 4, "trap": true, "q": "How far from a FIRE HYDRANT, an INTERSECTION, a STOP SIGN/SIGNAL, and a RAILROAD CROSSING is parking banned?", "choices": ["10 ft hydrant; 15 ft intersection; 20 ft sign; 30 ft rail", "15 ft hydrant; 20 ft intersection; 30 ft sign; 50 ft rail", "20 ft hydrant; 30 ft intersection; 50 ft sign; 100 ft rail", "15 ft hydrant; 15 ft intersection; 25 ft sign; 40 ft rail"], "a": 1, "exp": "Memorize 15 - 20 - 30 - 50: no parking within 15 ft of a fire hydrant, 20 ft of an intersection or fire station entrance, 30 ft of a stop sign/signal (or rural mailbox 8am-6pm), or 50 ft of a railroad crossing (FL Handbook p. 66)."}, {"id": 64, "s": 4, "trap": false, "q": "Which of the following is an illegal place to park in Florida?", "choices": ["Within 12 inches of an unpainted curb", "On a crosswalk, bike lane, bridge, or by a yellow curb", "On the left side of a designated one-way street", "More than 50 feet away from a railroad crossing"], "a": 1, "exp": "Parking is prohibited on crosswalks, sidewalks, bike lanes, intersections, bridges, overpasses, tunnels, in front of driveways, by yellow curbs, in fire lanes, or double-parked (FL Handbook p. 46, 66)."}, {"id": 65, "s": 4, "trap": true, "q": "Where is it UNLAWFUL to overtake and pass another vehicle in Florida?", "choices": ["Within 100 feet of an intersection, bridge, tunnel, or railroad", "On any multi-lane road with a 55 MPH speed limit", "Whenever the vehicle ahead is below the posted limit", "Where a broken yellow line sits on your side of center"], "a": 0, "exp": "Never pass within 100 ft of an intersection, bridge, viaduct, tunnel, or railroad crossing, on hills/curves with <500 ft sight distance, across solid lines, for a stopped school bus, or at a crosswalk where a car stopped for a pedestrian (FL Handbook p. 67)."}, {"id": 66, "s": 4, "trap": true, "q": "When passing on a two-lane road, how far before an ONCOMING vehicle must you return to the right lane?", "choices": ["Before coming within 100 feet", "Before coming within 200 feet", "Before coming within 350 feet", "Before coming within 500 feet"], "a": 1, "exp": "Return to the right side before coming within 200 feet of an approaching vehicle, and only after seeing the passed car's tires in your rearview mirror. Never exceed the speed limit while passing (FL Handbook p. 67)."}, {"id": 67, "s": 4, "trap": false, "q": "When entering an expressway via an acceleration lane, under what condition may you stop in that lane?", "choices": ["Always stop at the end before merging onto the road", "Only if traffic is too heavy with no safe space to enter", "Whenever checking your route or GPS instructions", "Never under any condition; force your way into traffic"], "a": 1, "exp": "Match highway speed in the acceleration lane and yield to highway traffic. Stop in the acceleration lane ONLY if traffic is too heavy and no safe opening exists (FL Handbook p. 63)."}, {"id": 68, "s": 4, "trap": false, "q": "If you accidentally drive past your exit on a limited-access highway, what must you do?", "choices": ["Back up slowly on the paved right shoulder", "Cross the center median to reverse direction", "Continue driving to the next highway exit", "Stop in the right lane with hazard lights on"], "a": 2, "exp": "If you miss your exit, go to the next exit. Never back up on a highway or ramp (the ONLY exception is seeing WRONG WAY, DO NOT ENTER, or red reflectors) (FL Handbook p. 64-65)."}, {"id": 69, "s": 4, "trap": false, "q": "Where should you NEVER make a three-point turn or U-turn?", "choices": ["On a narrow residential street with clear sightlines", "On a curve, a hill, a highway, or where prohibited", "When you are unable to safely drive around the block", "At any intersection without a traffic light"], "a": 1, "exp": "Use a three-point turn only if the road is too narrow for a U-turn and you cannot go around the block. Never make one on a curve, hill, highway, or where a sign prohibits U-turns (FL Handbook p. 70)."}, {"id": 70, "s": 4, "trap": false, "q": "If your car breaks down on a highway, where must you move it and how long may it remain there?", "choices": ["Leave it in the right lane with hazards up to 12 hours", "Move all 4 wheels completely off pavement (max 6 hours)", "Park on the center median strip up to 24 hours", "Keep two wheels on the pavement so tow trucks see it"], "a": 1, "exp": "Move all four wheels completely off the pavement (no more than 6 hours), ideally visible 200 ft both ways, turn on hazards, exit away from traffic, and call *FHP (*347) (FL Handbook p. 64, 78)."}, {"id": 71, "s": 5, "trap": true, "q": "When a school bus stops on a highway divided by a RAISED BARRIER or 5+ FOOT UNPAVED MEDIAN, who must stop?", "choices": ["Vehicles moving in BOTH directions must stop", "Only vehicles moving in the SAME direction as the bus", "Neither direction must stop on a divided highway", "Only vehicles in the lane directly beside the bus"], "a": 1, "exp": "Same-direction traffic MUST ALWAYS stop. Opposite-direction drivers do not have to stop ONLY when divided by a raised barrier or an unpaved median at least 5 feet wide (FL Handbook p. 89)."}, {"id": 72, "s": 5, "trap": true, "q": "When a school bus stops on a multi-lane road PAVED ACROSS (divided only by painted lines or a center turn lane), who must stop?", "choices": ["Only vehicles traveling behind the bus", "Vehicles traveling in BOTH directions", "Opposite traffic only slows down by 20 MPH", "Only vehicles in the two inner lanes"], "a": 1, "exp": "Classic exam trap! Painted lines and paved center turn lanes do NOT count as barriers. On any two-lane or paved-across multi-lane road, BOTH directions must stop (FL Handbook p. 89)."}, {"id": 73, "s": 5, "trap": true, "q": "Under Florida's Move Over Law, if you CANNOT safely vacate the lane next to a stopped emergency, tow, utility, or disabled vehicle, what must you do?", "choices": ["Maintain speed and sound your horn as you pass", "Slow to 20 MPH below the limit (or 5 MPH if limit <=20)", "Come to a full stop until the vehicle departs", "Slow by 10 MPH only if blue police lights flash"], "a": 1, "exp": "Move Over covers law enforcement, emergency, tow, sanitation, utility, construction, AND disabled vehicles displaying hazards/flares/persons: vacate the lane or slow 20 MPH below the posted limit (5 MPH if limit is 20 MPH or less) (FL Handbook p. 65)."}, {"id": 74, "s": 5, "trap": true, "q": "What minimum clearance must Florida motorists give when driving next to or passing a bicyclist?", "choices": ["1 foot", "2 feet", "3 feet", "6 feet"], "a": 2, "exp": "Florida law requires a minimum of 3 feet of clearance and slow speed/caution when driving beside or passing a bicyclist (FL Handbook p. 81)."}, {"id": 75, "s": 5, "trap": false, "q": "When preparing to turn RIGHT on a roadway with a bicycle lane, what must you do?", "choices": ["Speed up to turn in front of approaching cyclists", "Yield to cyclists and turn BEHIND the bicyclist", "Honk to instruct the cyclist to wait at the curb", "Drive inside the bike lane for the final 500 feet"], "a": 1, "exp": "Motorists may not drive in bike lanes; when crossing one to turn right, yield to any bicyclist and make your turn BEHIND them (FL Handbook p. 45, 81)."}, {"id": 76, "s": 5, "trap": false, "q": "Are motorists permitted to share a traffic lane side-by-side with a motorcyclist or moped rider?", "choices": ["Yes, whenever the lane is at least 12 feet wide", "Yes, when traffic speed is under 35 MPH", "No; motorcyclists are entitled to the entire lane", "Yes, when passing in a multi-lane business district"], "a": 2, "exp": "Motorcyclists and moped riders have the exact same rights and responsibilities as motor vehicles and are entitled to the full lane. Never share a lane with a motorcycle (FL Handbook p. 85)."}, {"id": 77, "s": 5, "trap": true, "q": "What must you do when you see a pedestrian with a WHITE CANE or crossing guard in a crosswalk?", "choices": ["Slow down and carefully steer around them", "Tap your horn so they know your car is near", "Come to a complete stop at the stop line and yield", "Proceed slowly if your traffic light is green"], "a": 2, "exp": "Stop and remain stopped at the stop line (never blocking the crosswalk) for pedestrians, crossing guards, children, and anyone with a white cane or service animal. Never pass a car stopped at a crosswalk (FL Handbook p. 88-89)."}, {"id": 78, "s": 5, "trap": true, "q": "When an emergency vehicle with lights/sirens approaches from behind, what must you do (and how far back must you stay from a responding fire truck)?", "choices": ["Pull to the closest edge and stop; stay 500 ft back", "Keep moving in the left lane; stay 200 ft back", "Stop inside the intersection; stay 300 ft back", "Slow by 15 MPH in your lane; stay 150 ft back"], "a": 0, "exp": "Pull immediately to the closest roadway edge and stop without blocking intersections until the emergency vehicle passes. Never follow a responding fire truck closer than 500 feet (FL Handbook p. 62, 84)."}, {"id": 79, "s": 5, "trap": false, "q": "What is a commercial truck's 'No Zone'?", "choices": ["A highway section where commercial trucks cannot enter", "Large blind spots in front, behind, and on both sides", "The space directly behind the rear bumper only", "A lane reserved exclusively for buses and trucks"], "a": 1, "exp": "No Zones are the huge blind spots around semi-trucks and buses (front, rear, and both sides). Pass on the left, wait until you see the cab in your mirror before merging, and never squeeze between a right-turning truck and the curb (FL Handbook p. 82, 84)."}, {"id": 80, "s": 5, "trap": true, "q": "In emergency braking when traction is lost, how do ANTI-LOCK BRAKES (ABS) differ from CONVENTIONAL brakes?", "choices": ["ABS: pump rapidly; Conventional: hold down firmly", "ABS: press hard, hold, and steer; Conventional: pump", "Both ABS and conventional brakes should be pumped", "ABS requires shifting into neutral before braking"], "a": 1, "exp": "With ABS, press down hard, HOLD steady pressure, and steer (pumping disengages ABS). With conventional brakes, pump the brakes if your wheels lock up (FL Handbook p. 40-41, 78)."}, {"id": 81, "s": 5, "trap": true, "q": "If your right wheels drop OFF the paved roadway onto the shoulder, what is the safe response?", "choices": ["Jerk the wheel sharply left back onto the road", "Slam hard on the brakes to stop immediately", "Ease off gas, steer straight, brake lightly, ease back", "Accelerate firmly to climb back onto the pavement"], "a": 2, "exp": "Avoid overcorrecting or slamming brakes. Take your foot off the gas, steer straight, brake lightly, wait until clear, signal, and return to the pavement slowly (FL Handbook p. 79)."}, {"id": 82, "s": 5, "trap": true, "q": "If your tires begin to SKID or HYDROPLANE on a wet road, what should you do?", "choices": ["Brake hard and steer opposite the direction of skid", "Ease off gas, avoid braking, steer toward the skid", "Accelerate steadily until the tires grip the road", "Pull the emergency parking brake to stop sliding"], "a": 1, "exp": "In a skid or hydroplane: take your foot off the gas, do not brake if possible, and steer your front tires in the direction of the skid / where you want to go (FL Handbook p. 72, 79)."}, {"id": 83, "s": 5, "trap": true, "q": "What should you do first if you experience a sudden TIRE BLOWOUT?", "choices": ["Apply firm hard braking immediately in your lane", "Ease off gas, do NOT brake, steer straight, slow down", "Accelerate lightly and steer toward the left median", "Shut off the ignition immediately while rolling"], "a": 1, "exp": "Never slam brakes during a blowout. Take your foot off the gas, stay off the brakes, concentrate on steering, slow gradually, brake softly once controlled, and pull completely off the road (FL Handbook p. 80)."}, {"id": 84, "s": 5, "trap": true, "q": "If you are in a minor crash blocking traffic (no injuries), what must you do with your vehicle?", "choices": ["Leave it untouched until an officer takes photos", "Move the vehicle (or have it moved) out of traffic", "Wait in the travel lane until your insurer approves", "Drive home first and report the crash within 30 days"], "a": 1, "exp": "Move a vehicle blocking traffic in a minor crash. If you hit an unattended parked car and cannot find the owner, notify law enforcement and leave a note with your name, contact info, and plate number. File a FLHSMV report within 10 days if no officer writes one (FL Handbook p. 77)."}, {"id": 85, "s": 5, "trap": true, "q": "If your car stalls on railroad tracks and a train approaches, which direction should you run after exiting?", "choices": ["Straight away from the tracks away from the train", "At a 45-degree angle away from tracks TOWARD the train", "Directly down the tracks ahead of the train", "Remain buckled inside the car until impact passes"], "a": 1, "exp": "Get everyone out immediately (trains can arrive in as little as 20 seconds after lights flash) and run at a 45-degree angle away from the tracks TOWARD the train so debris flies away from you (FL Handbook p. 79-80)."}, {"id": 86, "s": 6, "trap": true, "q": "Both judgment and vision are impaired after drinking alcohol. Which is affected FIRST?", "choices": ["Vision is affected first", "Judgment is affected first", "Neither is affected below 0.08% BAL", "Hearing is affected before either"], "a": 1, "exp": "Judgment is the FIRST thing affected after drinking alcohol, and NO ONE can drink alcohol and drive safely (even one drink increases crash risk). A DUI stays on your Florida record for 75 years (FL Handbook p. 35)."}, {"id": 87, "s": 6, "trap": true, "q": "What are Florida's administrative BAL limits for adults (21+) and for Zero Tolerance drivers under age 21?", "choices": ["0.10% for 21+; 0.05% for under 21", "0.08% for 21+; 0.02% for under 21", "0.05% for 21+; 0.01% for under 21", "0.08% for all drivers regardless of age"], "a": 1, "exp": "You can be charged with DUI for driving or being in physical control while impaired by alcohol, controlled substances, or prescription/OTC drugs. Administrative suspension starts at 0.08% (21+) or 0.02% (under 21, 6-month suspension) (FL Handbook p. 25-26)."}, {"id": 88, "s": 6, "trap": true, "q": "Under Florida's Implied Consent Law, what is the penalty for REFUSING a DUI breath, blood, or urine test?", "choices": ["A $100 civil fine and 3 points on your record", "1-year suspension (1st); 18 months + misdemeanor (2nd)", "30-day suspension (1st); 6-month suspension (2nd)", "No suspension unless convicted of DUI in court"], "a": 1, "exp": "Signing your Florida license means consenting to testing when suspected of DUI. Refusal causes an automatic 1-year suspension on 1st offense, and 18-month suspension plus 1st-degree misdemeanor on 2nd refusal (FL Handbook p. 25-26)."}, {"id": 89, "s": 6, "trap": true, "q": "What minimum insurance coverage does Florida's No-Fault Law require to register and drive a car?", "choices": ["$25,000 Bodily Injury and $25,000 Comprehensive", "$10,000 PIP and $10,000 Property Damage Liability (PDL)", "$50,000 Collision and $10,000 Uninsured Motorist", "$15,000 Bodily Injury and $5,000 Medical Payments"], "a": 1, "exp": "Florida's No-Fault Law requires continuous minimum coverage of $10,000 Personal Injury Protection (PIP) and $10,000 Property Damage Liability (PDL) from a Florida-licensed insurer (FL Handbook p. 23)."}, {"id": 90, "s": 6, "trap": true, "q": "If your license and plate are suspended for violating Florida's No-Fault insurance law, how do you reinstate them?", "choices": ["Apply for a temporary work-only hardship license", "Get valid insurance and pay a $150 to $500 fee", "Complete an online 4-hour TLSAE course", "Wait 30 days and pay a $25 late renewal fee"], "a": 1, "exp": "To lift a No-Fault suspension, you must obtain valid Florida insurance and pay a $150-$500 reinstatement fee. No temporary or work hardship license is allowed (FL Handbook p. 24)."}, {"id": 91, "s": 6, "trap": false, "q": "Under the Financial Responsibility Law, what can happen if you cause an injury crash without required insurance?", "choices": ["Only 3 points are added if you have $10,000 PIP", "Up to 3-year suspension, paying damages, higher limits", "A $100 civil citation with no license suspension", "A 30-day restriction to daytime driving only"], "a": 1, "exp": "If at fault without coverage, your license/plates can be suspended up to 3 years, FLHSMV can require paying damages before reinstatement, and you must carry higher BIL/PDL limits ($10k/$20k/$10k; or $100k/$300k/$50k after DUI) (FL Handbook p. 24)."}, {"id": 92, "s": 6, "trap": true, "q": "Under Florida's Point System, what suspensions apply at 12 pts (12 mo), 18 pts (18 mo), and 24 pts (36 mo)?", "choices": ["30 days; 3 months; 1 year", "60 days; 6 months; 2 years", "6 months; 1 year; permanent revocation", "15 days; 30 days; 6 months"], "a": 0, "exp": "12 pts in 12 months = 30-day suspension; 18 pts in 18 months = 3 months; 24 pts in 36 months = 1 year. Minors (<18) with 6+ pts in 12 months get 1-year Business Purposes Only restriction (FL Handbook p. 29)."}, {"id": 93, "s": 6, "trap": true, "q": "What is the minimum license revocation penalty for leaving the scene of a crash involving injury or death?", "choices": ["6-month suspension plus 4 points", "Felony charge and at least 3-year license revocation", "1-year suspension and traffic school", "90-day suspension plus a $500 fine"], "a": 1, "exp": "Hit-and-run with injury (3rd-degree felony), serious bodily injury (2nd-degree), or death (1st-degree, 4-yr minimum prison) all carry a minimum 3-year driver license revocation (FL Handbook p. 31, 77)."}, {"id": 94, "s": 6, "trap": false, "q": "What happens to your driver license if you are found guilty of RACING on the highway in Florida?", "choices": ["A non-criminal citation and 3 points only", "Mandatory license revocation and a required BDI course", "A written warning on a first offense", "A 30-day Business Purposes Only restriction"], "a": 1, "exp": "A conviction for racing on the highway triggers mandatory driver license revocation and requires completing a Basic Driver Improvement (BDI) course (FL Handbook p. 17, 31)."}, {"id": 95, "s": 6, "trap": true, "q": "Under Florida child restraint and safety belt law, which rule is CORRECT?", "choices": ["Under age 4: safety seat; ages 4-5: seat or booster", "Under age 2: safety seat; ages 2-4: booster optional", "Passengers under 18 receive their own ticket directly", "Airbags replace the need for front-seat safety belts"], "a": 0, "exp": "Children under 4 need a car seat; ages 4-5 need a car seat or booster (under 13 should ride in back; never put rear-facing seats in front of airbags). The DRIVER is cited for any unrestrained passenger under 18 (FL Handbook p. 27-28)."}, {"id": 96, "s": 6, "trap": true, "q": "What are the time and supervision rules for a Florida Learner's License holder?", "choices": ["Daylight first 3 months, then until 10 PM; 21+ driver right seat", "6 AM to 11 PM immediately; any 18+ licensed driver in car", "Daylight only for 12 full months; parent in back seat", "No hour limits after 30 days; any adult passenger"], "a": 0, "exp": "Learner's license holders must always have a licensed driver age 21+ in the closest right front seat, driving daylight hours only for the first 3 months, then until 10 PM (FL Handbook p. 1, 25)."}, {"id": 97, "s": 6, "trap": true, "q": "What are the nighttime driving curfews for licensed drivers aged 16 and aged 17 (unless for work or with a 21+ driver)?", "choices": ["Age 16: 10 PM to 6 AM; Age 17: 12 AM to 5 AM", "Age 16: 11 PM to 6 AM; Age 17: 1 AM to 5 AM", "Age 16: 9 PM to 7 AM; Age 17: no curfew", "Both ages 16 and 17: 10 PM to 5 AM"], "a": 1, "exp": "Licensed minors: Age 16 may not drive 11 PM-6 AM; Age 17 may not drive 1 AM-5 AM, unless driving to/from work or accompanied by a licensed driver 21+ (FL Handbook p. 1, 25)."}, {"id": 98, "s": 6, "trap": true, "q": "How many hours of driving experience must an under-18 learner's permit holder certify to earn a Class E license?", "choices": ["25 hours total (at least 5 at night)", "50 hours total (at least 10 at night)", "40 hours total (at least 15 at night)", "100 hours total (at least 20 at night)"], "a": 1, "exp": "Under-18 learner's holders must hold the permit 12 months (or until age 18) with no moving-violation convictions and certify 50 hours of driving experience, including 10 hours at night. Never-licensed adults take TLSAE (under-18s take DETS) (FL Handbook p. 1, 8, 17)."}, {"id": 99, "s": 6, "trap": false, "q": "Why might a Florida driver elect to take a Basic Driver Improvement (BDI) course after a non-criminal moving ticket?", "choices": ["To avoid license points and cut the civil penalty 18%", "To remove a prior DUI conviction from their record", "To waive the 50-question Class E knowledge exam", "To eliminate the need for $10,000 PIP insurance"], "a": 0, "exp": "Electing BDI within 30 days of a non-criminal moving ticket (max once/12 mo, 5/lifetime; ineligible if >30 MPH over) avoids points, cuts the civil penalty 18%, and may avoid insurance hikes. Also remember: you must report health issues affecting driving to FLHSMV (FL Handbook p. 9, 17-18)."}, {"id": 100, "s": 6, "trap": false, "q": "Which maneuver IS tested on the Florida Driving Skills Exam (road test)?", "choices": ["Parallel parking between two vehicles on a city street", "Backing straight 50 feet while looking out the rear window", "Merging onto a 70 MPH interstate for five miles", "Demonstrating automated cruise control and lane assist"], "a": 1, "exp": "Florida tests straight-in parking (NOT parallel parking), backing 50 feet while physically looking backward (no camera/mirror), three-point turn (20-40 ft), quick stop, parking on a grade, signals (100 ft), and safe following (FL Handbook p. 20-21)."}];
+const SIGNS = [{"id": "stop", "cat": "Regulatory", "name": "Stop (Octagon, Red)", "rule": "Come to a complete stop before the stop line, crosswalk, or intersection. Yield to traffic and pedestrians before moving.", "hb": "p. 47"}, {"id": "yield", "cat": "Regulatory", "name": "Yield (Inverted Triangle, Red/White)", "rule": "Slow down and give vehicles and pedestrians crossing your path the right-of-way. Stop if necessary.", "hb": "p. 47"}, {"id": "do_not_enter", "cat": "Regulatory", "name": "Do Not Enter", "rule": "Posted on one-way streets and exit ramps where entering is prohibited. Never drive past this sign.", "hb": "p. 47"}, {"id": "wrong_way", "cat": "Regulatory", "name": "Wrong Way", "rule": "You are driving against traffic on a one-way roadway or ramp. Pull over safely and turn around immediately.", "hb": "p. 47"}, {"id": "no_u_turn", "cat": "Regulatory", "name": "No U-Turn (Red Circle & Slash)", "rule": "A red circle with a diagonal slash always means 'NO.' You must not make a complete U-turn here.", "hb": "p. 47-48"}, {"id": "keep_right", "cat": "Regulatory", "name": "Keep Right", "rule": "Stay to the right of the traffic island, median, or divider ahead.", "hb": "p. 48"}, {"id": "one_way", "cat": "Regulatory", "name": "One Way", "rule": "Traffic moves only in the direction of the arrow. Do not turn against the arrow.", "hb": "p. 48"}, {"id": "slower_right", "cat": "Regulatory", "name": "Slower Traffic Keep Right", "rule": "Drive in the right lane unless passing. Move right when overtaken from behind by a faster vehicle.", "hb": "p. 48, 67"}, {"id": "no_passing", "cat": "Warning", "name": "No Passing Zone (Yellow Pennant)", "rule": "Mounted on the left side of two-lane roads. Passing another vehicle is prohibited in this zone.", "hb": "p. 48"}, {"id": "school_zone", "cat": "Warning", "name": "School Zone / Crossing (Pentagon)", "rule": "Fluorescent yellow-green 5-sided pentagon warns of a school zone or crossing. Watch for children at all times.", "hb": "p. 46, 57"}, {"id": "rr_advance", "cat": "Signals & Rail", "name": "Railroad Crossing Advance (Round)", "rule": "Round yellow sign with black 'RR' and X is the first warning of a railroad crossing ahead. Slow down and prepare to stop.", "hb": "p. 56"}, {"id": "rr_crossbuck", "cat": "Signals & Rail", "name": "Railroad Crossbuck", "rule": "Acts as a yield sign right at the tracks. Always yield to trains; a number sign below indicates multiple tracks.", "hb": "p. 56"}, {"id": "signal_ahead", "cat": "Warning", "name": "Traffic Signal Ahead", "rule": "Yellow diamond warns of a traffic light ahead, often where visibility is limited. Slow down and prepare to stop.", "hb": "p. 49"}, {"id": "merging", "cat": "Warning", "name": "Merging Traffic", "rule": "Another traffic lane joins your roadway ahead. Watch for entering vehicles and adjust speed or lane safely.", "hb": "p. 49"}, {"id": "lane_ends", "cat": "Warning", "name": "Lane Reduction (Right Lane Ends)", "rule": "The right lane ends ahead and traffic must merge left. Drivers in the left lane should allow smooth merging.", "hb": "p. 49"}, {"id": "divided_ends", "cat": "Warning", "name": "Divided Highway Ends", "rule": "The median or barrier ends 350 to 500 feet ahead, changing to two-way traffic. Keep to the right.", "hb": "p. 49"}, {"id": "slippery", "cat": "Warning", "name": "Slippery When Wet", "rule": "Road becomes slick in wet weather. Slow down, avoid sudden braking or acceleration, and take turns slowly.", "hb": "p. 50"}, {"id": "winding_road", "cat": "Warning", "name": "Winding Road", "rule": "Several curves lie ahead. Slow down, stay in your lane, and do not pass other vehicles.", "hb": "p. 49"}, {"id": "work_zone", "cat": "Warning", "name": "Construction / Work Zone (Orange)", "rule": "Orange signs warn of road construction or maintenance ahead. Slow down, obey flaggers, and note fines are doubled.", "hb": "p. 46, 54"}, {"id": "slow_moving", "cat": "Warning", "name": "Slow-Moving Vehicle Emblem", "rule": "Fluorescent orange triangle with red border on the rear of farm or slow vehicles designed for speeds under 25 MPH.", "hb": "p. 89"}, {"id": "flashing_yellow_arrow", "cat": "Signals & Rail", "name": "Flashing Yellow Arrow", "rule": "Left turns are allowed, but oncoming traffic has a green light. Yield to oncoming traffic and pedestrians.", "hb": "p. 52"}, {"id": "lane_red_x", "cat": "Signals & Rail", "name": "Overhead Lane Control (Red X / Green Arrow)", "rule": "Never drive under a Red X. Yellow X means the lane is closing. Green Arrow means the lane is open.", "hb": "p. 53"}, {"id": "mark_double_yellow", "cat": "Pavement Markings", "name": "Double Yellow & Solid/Broken Yellow", "rule": "Yellow separates opposite traffic. Double solid yellow = no passing either way. Solid on your side = no passing. Broken on your side = pass when safe.", "hb": "p. 43-44"}, {"id": "mark_white_lines", "cat": "Pavement Markings", "name": "White Lane Lines & Center Turn Lane", "rule": "White separates same-direction lanes. Broken white = change lanes when safe. Double solid white = no lane changes. Center lane = shared left turns only.", "hb": "p. 43-45"}];
+
+const STORE_KEY = 'fl_class_e_trainer_v1';
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+// Crisp inline MUTCD-accurate SVG sign & lane diagrams
+const SVGS = {
+  stop: `<svg viewBox="0 0 120 120" aria-label="Red octagonal stop sign"><polygon points="36,6 84,6 114,36 114,84 84,114 36,114 6,84 6,36" fill="#c8102e" stroke="#ffffff" stroke-width="4"/><polygon points="38,11 82,11 109,38 109,82 82,109 38,109 11,82 11,38" fill="none" stroke="#ffffff" stroke-width="2.5"/><text x="60" y="71" text-anchor="middle" fill="#ffffff" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="31" letter-spacing="1">STOP</text></svg>`,
+  yield: `<svg viewBox="0 0 120 112" aria-label="Red and white inverted triangle yield sign"><polygon points="8,10 112,10 60,104" fill="#c8102e" stroke="#c8102e" stroke-width="6" stroke-linejoin="round"/><polygon points="24,20 96,20 60,85" fill="#ffffff"/><text x="60" y="45" text-anchor="middle" fill="#c8102e" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="16">YIELD</text></svg>`,
+  do_not_enter: `<svg viewBox="0 0 120 120" aria-label="Do Not Enter sign"><rect x="6" y="6" width="108" height="108" rx="8" fill="#ffffff" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="60" r="46" fill="#c8102e"/><rect x="24" y="51" width="72" height="18" rx="2" fill="#ffffff"/><text x="60" y="42" text-anchor="middle" fill="#ffffff" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="13.5">DO NOT</text><text x="60" y="88" text-anchor="middle" fill="#ffffff" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="15">ENTER</text></svg>`,
+  wrong_way: `<svg viewBox="0 0 150 96" aria-label="Wrong Way red rectangular sign"><rect x="4" y="6" width="142" height="84" rx="8" fill="#c8102e" stroke="#ffffff" stroke-width="3"/><rect x="9" y="11" width="132" height="74" rx="5" fill="none" stroke="#ffffff" stroke-width="2"/><text x="75" y="45" text-anchor="middle" fill="#ffffff" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="23">WRONG</text><text x="75" y="73" text-anchor="middle" fill="#ffffff" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="23">WAY</text></svg>`,
+  no_u_turn: `<svg viewBox="0 0 120 120" aria-label="No U-Turn sign with red circle and slash"><rect x="6" y="6" width="108" height="108" rx="8" fill="#ffffff" stroke="#111" stroke-width="3"/><path d="M74 84 V48 C74 34 46 34 46 48 V64" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><polygon points="46,79 34,60 58,60" fill="#111"/><circle cx="60" cy="60" r="42" fill="none" stroke="#c8102e" stroke-width="9"/><line x1="30" y1="30" x2="90" y2="90" stroke="#c8102e" stroke-width="9"/></svg>`,
+  keep_right: `<svg viewBox="0 0 104 126" aria-label="Keep Right sign"><rect x="6" y="6" width="92" height="114" rx="8" fill="#ffffff" stroke="#111" stroke-width="3"/><rect x="11" y="11" width="82" height="104" rx="5" fill="none" stroke="#111" stroke-width="2"/><path d="M40 100 V68 C40 50 54 50 54 68 V100 Z" fill="#111"/><path d="M58 96 C62 72 72 60 72 34" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><polygon points="72,21 60,39 84,39" fill="#111"/></svg>`,
+  one_way: `<svg viewBox="0 0 160 76" aria-label="One Way black and white arrow sign"><rect x="4" y="8" width="152" height="60" rx="6" fill="#111" stroke="#111" stroke-width="2"/><polygon points="18,26 106,26 106,15 144,38 106,61 106,50 18,50" fill="#ffffff"/><text x="72" y="43" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="16">ONE WAY</text></svg>`,
+  slower_right: `<svg viewBox="0 0 104 126" aria-label="Slower Traffic Keep Right sign"><rect x="6" y="6" width="92" height="114" rx="7" fill="#ffffff" stroke="#111" stroke-width="3"/><rect x="11" y="11" width="82" height="104" rx="4" fill="none" stroke="#111" stroke-width="1.8"/><text x="52" y="34" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="14">SLOWER</text><text x="52" y="54" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="14">TRAFFIC</text><text x="52" y="80" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="15">KEEP</text><text x="52" y="100" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="15">RIGHT</text></svg>`,
+  no_passing: `<svg viewBox="0 0 156 96" aria-label="Yellow pennant No Passing Zone sign"><polygon points="8,10 148,48 8,86" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><text x="48" y="41" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="12">NO</text><text x="54" y="54" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="12">PASSING</text><text x="44" y="67" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="11.5">ZONE</text></svg>`,
+  school_zone: `<svg viewBox="0 0 120 120" aria-label="Fluorescent yellow-green pentagon school crossing sign"><polygon points="60,8 110,44 96,112 24,112 10,44" fill="#d8e600" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="48" cy="44" r="6" fill="#111"/><path d="M48 51 L48 73 L38 94 M48 73 L56 94 M38 62 L58 60" stroke="#111" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="72" cy="49" r="5.5" fill="#111"/><path d="M72 56 L72 76 L64 94 M72 76 L81 94 M62 65 L82 63" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+  rr_advance: `<svg viewBox="0 0 120 120" aria-label="Round yellow railroad advance warning sign"><circle cx="60" cy="60" r="53" fill="#f7c800" stroke="#111" stroke-width="3.5"/><circle cx="60" cy="60" r="47" fill="none" stroke="#111" stroke-width="2"/><line x1="25" y1="25" x2="95" y2="95" stroke="#111" stroke-width="8"/><line x1="95" y1="25" x2="25" y2="95" stroke="#111" stroke-width="8"/><text x="31" y="69" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="25">R</text><text x="89" y="69" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="25">R</text></svg>`,
+  rr_crossbuck: `<svg viewBox="0 0 130 110" aria-label="White X-shaped Railroad Crossbuck sign"><g transform="rotate(32 65 55)"><rect x="8" y="45" width="114" height="20" rx="2" fill="#ffffff" stroke="#111" stroke-width="2.5"/><text x="65" y="59" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1">RAILROAD</text></g><g transform="rotate(-32 65 55)"><rect x="8" y="45" width="114" height="20" rx="2" fill="#ffffff" stroke="#111" stroke-width="2.5"/><text x="65" y="59" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1">CROSSING</text></g></svg>`,
+  signal_ahead: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Traffic Signal Ahead sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="46" y="28" width="28" height="64" rx="5" fill="#111"/><circle cx="60" cy="41" r="7.5" fill="#d92027"/><circle cx="60" cy="60" r="7.5" fill="#f7c800"/><circle cx="60" cy="79" r="7.5" fill="#1c9a45"/></svg>`,
+  merging: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Merging Traffic sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><line x1="50" y1="88" x2="50" y2="38" stroke="#111" stroke-width="9" stroke-linecap="round"/><polygon points="50,24 37,43 63,43" fill="#111"/><path d="M77 86 L53 56" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg>`,
+  lane_ends: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Lane Reduction sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><line x1="44" y1="30" x2="44" y2="90" stroke="#111" stroke-width="6.5" stroke-linecap="round"/><path d="M76 90 L76 68 L62 50 L62 30" fill="none" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="59" y1="68" x2="59" y2="90" stroke="#111" stroke-width="3" stroke-dasharray="6,5"/></svg>`,
+  divided_ends: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Divided Highway Ends sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M52 28 C52 46 68 46 68 28 Z" fill="#111"/><path d="M47 36 V60 L38 72 V84" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><polygon points="47,26 39,40 55,40" fill="#111"/><path d="M73 36 V60 L82 72 V84" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><polygon points="82,92 74,78 90,78" fill="#111"/></svg>`,
+  slippery: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Slippery When Wet sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><rect x="42" y="34" width="36" height="20" rx="5" fill="#111"/><rect x="47" y="28" width="26" height="10" rx="3" fill="#111"/><rect x="45" y="52" width="7" height="7" rx="1.5" fill="#111"/><rect x="68" y="52" width="7" height="7" rx="1.5" fill="#111"/><path d="M48 62 C38 70 60 76 46 88" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/><path d="M71 62 C61 70 83 76 69 88" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  winding_road: `<svg viewBox="0 0 120 120" aria-label="Yellow diamond Winding Road sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f7c800" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 90 C54 78 72 74 72 64 C72 54 48 52 48 42 C48 35 60 32 64 28" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/><polygon points="72,22 55,25 67,38" fill="#111"/></svg>`,
+  work_zone: `<svg viewBox="0 0 120 120" aria-label="Orange diamond Road Work Ahead sign"><polygon points="60,5 115,60 60,115 5,60" fill="#f36f21" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><text x="60" y="51" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="14">ROAD</text><text x="60" y="67" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="14">WORK</text><text x="60" y="83" text-anchor="middle" fill="#111" font-family="Public Sans,Arial,sans-serif" font-weight="800" font-size="13">AHEAD</text></svg>`,
+  slow_moving: `<svg viewBox="0 0 120 110" aria-label="Fluorescent orange Slow-Moving Vehicle triangle emblem"><polygon points="60,8 112,98 8,98" fill="#c8102e" stroke="#c8102e" stroke-width="4" stroke-linejoin="round"/><polygon points="60,26 95,87 25,87" fill="#ff6a00"/></svg>`,
+  flashing_yellow_arrow: `<svg viewBox="0 0 90 120" aria-label="Traffic signal with flashing yellow left arrow"><rect x="18" y="6" width="54" height="108" rx="8" fill="#1b1f24" stroke="#4b5563" stroke-width="2.5"/><circle cx="45" cy="28" r="11" fill="#4b1d1d"/><circle cx="45" cy="60" r="11" fill="#4b4218"/><circle cx="45" cy="92" r="13" fill="#2d2409"/><path d="M53 92 H37 M43 85 L35 92 L43 99" stroke="#ffbe00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="27" y1="78" x2="21" y2="73" stroke="#ffbe00" stroke-width="2.5" stroke-linecap="round"/><line x1="63" y1="78" x2="69" y2="73" stroke="#ffbe00" stroke-width="2.5" stroke-linecap="round"/><line x1="25" y1="92" x2="17" y2="92" stroke="#ffbe00" stroke-width="2.5" stroke-linecap="round"/><line x1="65" y1="92" x2="73" y2="92" stroke="#ffbe00" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  lane_red_x: `<svg viewBox="0 0 180 84" aria-label="Overhead lane control signals showing Red X and Green Arrow"><rect x="10" y="10" width="72" height="64" rx="6" fill="#1b1f24" stroke="#4b5563" stroke-width="2"/><line x1="28" y1="24" x2="64" y2="60" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/><line x1="64" y1="24" x2="28" y2="60" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/><rect x="98" y="10" width="72" height="64" rx="6" fill="#1b1f24" stroke="#4b5563" stroke-width="2"/><line x1="134" y1="22" x2="134" y2="54" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/><polygon points="134,65 118,46 150,46" fill="#22c55e"/></svg>`,
+  mark_double_yellow: `<svg viewBox="0 0 220 104" aria-label="Roadway with double solid yellow and solid-broken yellow lines"><rect x="4" y="6" width="212" height="92" rx="6" fill="#374151"/><line x1="14" y1="16" x2="206" y2="16" stroke="#ffffff" stroke-width="3"/><line x1="14" y1="88" x2="206" y2="88" stroke="#ffffff" stroke-width="3"/><line x1="14" y1="48" x2="104" y2="48" stroke="#f7c800" stroke-width="3.5"/><line x1="14" y1="56" x2="104" y2="56" stroke="#f7c800" stroke-width="3.5"/><line x1="116" y1="48" x2="206" y2="48" stroke="#f7c800" stroke-width="3.5" stroke-dasharray="12,8"/><line x1="116" y1="56" x2="206" y2="56" stroke="#f7c800" stroke-width="3.5"/><text x="58" y="36" text-anchor="middle" fill="#e5e7eb" font-family="Public Sans,sans-serif" font-size="10" font-weight="700">NO PASSING</text><text x="162" y="77" text-anchor="middle" fill="#e5e7eb" font-family="Public Sans,sans-serif" font-size="10" font-weight="700">SOLID = YOUR SIDE</text></svg>`,
+  mark_white_lines: `<svg viewBox="0 0 220 104" aria-label="Same-direction lanes with broken white and double solid white lines"><rect x="4" y="6" width="212" height="92" rx="6" fill="#374151"/><line x1="14" y1="16" x2="206" y2="16" stroke="#f7c800" stroke-width="3"/><line x1="14" y1="88" x2="206" y2="88" stroke="#ffffff" stroke-width="3"/><line x1="14" y1="42" x2="206" y2="42" stroke="#ffffff" stroke-width="3" stroke-dasharray="14,10"/><line x1="14" y1="63" x2="206" y2="63" stroke="#ffffff" stroke-width="2.5"/><line x1="14" y1="69" x2="206" y2="69" stroke="#ffffff" stroke-width="2.5"/><text x="110" y="34" text-anchor="middle" fill="#e5e7eb" font-family="Public Sans,sans-serif" font-size="10" font-weight="700">BROKEN WHITE = CHANGE WHEN SAFE</text><text x="110" y="83" text-anchor="middle" fill="#fca5a5" font-family="Public Sans,sans-serif" font-size="10" font-weight="700">DOUBLE SOLID WHITE = DO NOT CROSS</text></svg>`,
+};
+
+const WIDE_SVGS = new Set(['wrong_way', 'one_way', 'no_passing', 'lane_red_x', 'mark_double_yellow', 'mark_white_lines']);
+
+function defaultState() {
+  return {
+    v: 1,
+    theme: 'auto',
+    prog: {}, // id -> {lv: 0..3, ok: n, bad: n, seen: n, t: timestamp}
+    exams: [], // [{t, score, total, pass, secs}]
+  };
+}
+
+let S = loadState();
+let activeTab = 'practice';
+let currentCard = null; // {q, order:[idx..], picked:null|pos, answered:false}
+let recentIds = [];
+let signCat = 'All';
+let signQuiz = false;
+let signRevealed = new Set();
+
+// Exam session state
+let exam = null; // {qs:[], idx:0, ans:[], timerId:null, secsLeft:3600, startedAt:0, paused:false, done:false}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const d = JSON.parse(raw);
+    return {
+      v: 1,
+      theme: d.theme || 'auto',
+      prog: d.prog && typeof d.prog === 'object' ? d.prog : {},
+      exams: Array.isArray(d.exams) ? d.exams : [],
+    };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+    const el = document.getElementById('save-text');
+    if (el) el.textContent = 'Saved locally';
+  } catch (e) {
+    const el = document.getElementById('save-text');
+    if (el) el.textContent = 'Storage full';
+  }
+}
+
+function applyTheme() {
+  if (S.theme === 'light' || S.theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', S.theme);
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function getProg(id) {
+  return S.prog[id] || { lv: -1, ok: 0, bad: 0, seen: 0, t: 0 };
+}
+
+function classify(id) {
+  const p = getProg(id);
+  if (p.seen === 0) return 'new';
+  if (p.lv >= 2) return 'mastered';
+  if (p.lv === 0) return 'missed';
+  return 'learning';
+}
+
+function countsFor(list) {
+  let mastered = 0, learning = 0, missed = 0, unseen = 0;
+  for (const q of list) {
+    const st = classify(q.id);
+    if (st === 'mastered') mastered++;
+    else if (st === 'learning') learning++;
+    else if (st === 'missed') missed++;
+    else unseen++;
+  }
+  return { mastered, learning, missed, unseen, seen: list.length - unseen, total: list.length };
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderSvgBox(svgId) {
+  if (!svgId || !SVGS[svgId]) return '';
+  const cls = WIDE_SVGS.has(svgId) ? 'q-visual wide' : 'q-visual';
+  return `<div class="${cls}">${SVGS[svgId]}</div>`;
+}
+
+// ---------- PRACTICE MODE ----------
+function filteredPool() {
+  const mode = document.getElementById('f-mode').value;
+  const topicVal = document.getElementById('f-topic').value;
+  return QUESTIONS.filter(q => {
+    if (topicVal !== 'all' && String(q.s) !== topicVal) return false;
+    const st = classify(q.id);
+    if (mode === 'unmastered' && st === 'mastered') return false;
+    if (mode === 'missed' && st !== 'missed') return false;
+    if (mode === 'new' && st !== 'new') return false;
+    if (mode === 'traps' && !q.trap) return false;
+    return true;
+  });
+}
+
+function pickNextQuestion() {
+  const pool = filteredPool();
+  if (!pool.length) {
+    currentCard = null;
+    renderPractice();
+    return;
+  }
+  // Avoid immediate repeats unless pool is tiny
+  let cand = pool.filter(q => !recentIds.includes(q.id));
+  if (!cand.length) cand = pool;
+
+  // Weighted priority: missed (highest) > learning > new > mastered (lowest)
+  const weights = cand.map(q => {
+    const st = classify(q.id);
+    if (st === 'missed') return 14;
+    if (st === 'learning') return 7;
+    if (st === 'new') return q.trap ? 6 : 4;
+    return 1;
+  });
+  const totalW = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * totalW;
+  let chosen = cand[cand.length - 1];
+  for (let i = 0; i < cand.length; i++) {
+    r -= weights[i];
+    if (r <= 0) { chosen = cand[i]; break; }
+  }
+
+  recentIds.push(chosen.id);
+  if (recentIds.length > Math.min(8, Math.max(1, pool.length - 1))) recentIds.shift();
+
+  currentCard = {
+    q: chosen,
+    order: shuffle([0, 1, 2, 3]),
+    picked: null,
+    answered: false,
+  };
+  renderPractice();
+}
+
+function updateProgressBar() {
+  const c = countsFor(QUESTIONS);
+  document.getElementById('bar-known').style.width = (c.mastered / c.total * 100) + '%';
+  document.getElementById('bar-learn').style.width = (c.learning / c.total * 100) + '%';
+  document.getElementById('bar-miss').style.width = (c.missed / c.total * 100) + '%';
+  document.getElementById('prog-known').textContent = `${c.mastered} / ${c.total} mastered · ${c.missed} missed`;
+  document.getElementById('prog-seen').textContent = `${c.seen} / ${c.total} seen`;
+}
+
+function renderPips(id) {
+  const p = getProg(id);
+  if (p.seen === 0) return `<span class="pips">New <span class="pip"></span><span class="pip"></span></span>`;
+  if (p.lv === 0) return `<span class="pips">Missed <span class="pip miss"></span><span class="pip"></span></span>`;
+  if (p.lv === 1) return `<span class="pips">Learning <span class="pip on"></span><span class="pip"></span></span>`;
+  const lbl = p.lv >= 3 ? 'Solid' : 'Mastered';
+  return `<span class="pips">${lbl} <span class="pip on"></span><span class="pip on"></span></span>`;
+}
+
+function renderPractice() {
+  updateProgressBar();
+  const box = document.getElementById('practice-sheet');
+  if (!currentCard) {
+    const mode = document.getElementById('f-mode').value;
+    box.innerHTML = `
+      <div class="verdict pass">Nothing left in this filter!</div>
+      <p class="note">${mode === 'missed' ? 'Zero missed questions right now. Switch back to All or Unmastered, or take a 50-Question Exam.' : 'Every question in this view is already complete.'}</p>
+      <div class="actions">
+        <button class="btn primary" id="p-reset-filter" type="button">Show all 100 questions</button>
+        <button class="btn quiet" id="p-go-exam" type="button">Take 50-Q Exam</button>
+      </div>`;
+    document.getElementById('p-reset-filter').onclick = () => {
+      document.getElementById('f-mode').value = 'all';
+      document.getElementById('f-topic').value = 'all';
+      pickNextQuestion();
+    };
+    document.getElementById('p-go-exam').onclick = () => switchTab('exam');
+    return;
+  }
+
+  const { q, order, picked, answered } = currentCard;
+  const correctPos = order.indexOf(q.a);
+  const choicesHtml = order.map((origIdx, pos) => {
+    let cls = 'choice';
+    if (answered) {
+      if (pos === correctPos) cls += ' correct';
+      else if (pos === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return `<button class="${cls}" data-pos="${pos}" ${answered ? 'disabled' : ''} type="button">
+      <span class="key">${LETTERS[pos]}</span>
+      <span>${esc(q.choices[origIdx])}</span>
+    </button>`;
+  }).join('');
+
+  let fbHtml = '';
+  if (answered) {
+    const isRight = picked === correctPos;
+    fbHtml = `<div class="feedback ${isRight ? 'good' : 'miss'}">
+      <div class="fb-head">${isRight ? 'Correct' : 'Not quite: correct answer is ' + LETTERS[correctPos]}</div>
+      <div>${esc(q.exp)}</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="p-next" type="button">Next question &rarr;</button>
+    </div>`;
+  } else {
+    fbHtml = `<div class="actions">
+      <button class="btn quiet sm" id="p-skip" type="button">Skip</button>
+    </div>`;
+  }
+
+  box.innerHTML = `
+    <div class="sheet-head">
+      <div class="head-tags">
+        <span class="label">Q${q.id} · ${esc(TOPICS[q.s])}</span>
+        ${q.trap ? '<span class="trap-badge">Must-Know</span>' : ''}
+      </div>
+      ${renderPips(q.id)}
+    </div>
+    ${renderSvgBox(q.svg)}
+    <div class="q">${esc(q.q)}</div>
+    <div class="choices">${choicesHtml}</div>
+    ${fbHtml}
+  `;
+
+  box.querySelectorAll('.choice').forEach(btn => {
+    btn.onclick = () => answerPractice(Number(btn.dataset.pos));
+  });
+  const nextBtn = document.getElementById('p-next');
+  if (nextBtn) nextBtn.onclick = () => pickNextQuestion();
+  const skipBtn = document.getElementById('p-skip');
+  if (skipBtn) skipBtn.onclick = () => pickNextQuestion();
+}
+
+function answerPractice(pos) {
+  if (!currentCard || currentCard.answered) return;
+  const { q, order } = currentCard;
+  const isRight = order[pos] === q.a;
+  currentCard.picked = pos;
+  currentCard.answered = true;
+
+  const prev = getProg(q.id);
+  const nextLv = isRight ? Math.min(3, Math.max(1, prev.lv + 1)) : 0;
+  S.prog[q.id] = {
+    lv: nextLv,
+    ok: prev.ok + (isRight ? 1 : 0),
+    bad: prev.bad + (isRight ? 0 : 1),
+    seen: prev.seen + 1,
+    t: Date.now(),
+  };
+  saveState();
+  renderPractice();
+}
+
+// ---------- 50-QUESTION MOCK EXAM ----------
+function buildExamQuestions() {
+  // Stratified 50-Q draw mirroring real FL Class E weighting:
+  // Topic 0 (Signs & Signals): 13, Topic 1 (Markings): 6, Topic 2 (ROW): 6,
+  // Topic 3 (Speed/Safe): 7, Topic 4 (Parking/Turns/Hwy): 6, Topic 5 (Sharing/Emerg): 6, Topic 6 (DUI/Pts/Ins/Lic): 6 => 50
+  const quotas = [13, 6, 6, 7, 6, 6, 6];
+  const picked = [];
+  for (let t = 0; t < TOPICS.length; t++) {
+    const group = shuffle(QUESTIONS.filter(q => q.s === t));
+    picked.push(...group.slice(0, quotas[t]));
+  }
+  return shuffle(picked).map(q => ({
+    q,
+    order: shuffle([0, 1, 2, 3]),
+    picked: null,
+  }));
+}
+
+function stopExamTimer() {
+  if (exam && exam.timerId) {
+    clearInterval(exam.timerId);
+    exam.timerId = null;
+  }
+}
+
+function startExam() {
+  stopExamTimer();
+  exam = {
+    items: buildExamQuestions(),
+    idx: 0,
+    secsLeft: 3600,
+    startedAt: Date.now(),
+    paused: false,
+    done: false,
+    timerId: null,
+  };
+  exam.timerId = setInterval(() => {
+    if (!exam || exam.done || exam.paused) return;
+    exam.secsLeft = Math.max(0, exam.secsLeft - 1);
+    const tEl = document.getElementById('exam-timer');
+    if (tEl) {
+      tEl.textContent = fmtClock(exam.secsLeft);
+      tEl.classList.toggle('low', exam.secsLeft <= 300);
+    }
+    if (exam.secsLeft === 0) finishExam();
+  }, 1000);
+  renderExam();
+}
+
+function fmtClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function finishExam() {
+  if (!exam || exam.done) return;
+  stopExamTimer();
+  exam.done = true;
+  let score = 0;
+  for (const it of exam.items) {
+    if (it.picked !== null && it.order[it.picked] === it.q.a) score++;
+    // Also record exam answers into overall mastery
+    if (it.picked !== null) {
+      const isRight = it.order[it.picked] === it.q.a;
+      const prev = getProg(it.q.id);
+      S.prog[it.q.id] = {
+        lv: isRight ? Math.min(3, Math.max(1, prev.lv + 1)) : 0,
+        ok: prev.ok + (isRight ? 1 : 0),
+        bad: prev.bad + (isRight ? 0 : 1),
+        seen: prev.seen + 1,
+        t: Date.now(),
+      };
+    }
+  }
+  const pass = score >= 40;
+  const elapsed = Math.round((Date.now() - exam.startedAt) / 1000);
+  S.exams.unshift({ t: Date.now(), score, total: exam.items.length, pass, secs: elapsed });
+  if (S.exams.length > 25) S.exams.length = 25;
+  saveState();
+  renderExam();
+}
+
+function renderExam() {
+  const box = document.getElementById('exam-body');
+  if (!exam) {
+    const histHtml = S.exams.length
+      ? `<div class="card"><div class="label">Past 50-Question Exams</div><ul class="hist">${
+          S.exams.slice(0, 8).map(e => {
+            const d = new Date(e.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+            const pct = Math.round(e.score / e.total * 100);
+            return `<li>${e.pass ? 'PASS' : 'FAIL'} · <strong>${e.score}/${e.total} (${pct}%)</strong> · ${Math.max(1, Math.round((e.secs || 0) / 60))} min · ${esc(d)}</li>`;
+          }).join('')
+        }</ul></div>`
+      : '';
+    box.innerHTML = `
+      <div class="sheet">
+        <div class="label">FLHSMV Class E Simulator</div>
+        <div class="verdict mid">50-Question Practice Exam</div>
+        <p class="note">Matches the real Florida Class E Knowledge Exam format: <strong>50 multiple-choice questions</strong> weighted across Road Signs &amp; Signals and Road Rules, <strong>60-minute timer</strong>, and <strong>40/50 (80%) required to pass</strong>. Aim for <strong>45+/50</strong> before test day.</p>
+        <div class="actions">
+          <button class="btn primary" id="e-start" type="button">Start 50-Question Exam</button>
+        </div>
+      </div>
+      ${histHtml}
+    `;
+    document.getElementById('e-start').onclick = startExam;
+    return;
+  }
+
+  if (exam.done) {
+    let score = 0;
+    const missed = [];
+    const byTopic = TOPICS.map(() => ({ ok: 0, total: 0 }));
+    for (const it of exam.items) {
+      byTopic[it.q.s].total++;
+      const ok = it.picked !== null && it.order[it.picked] === it.q.a;
+      if (ok) { score++; byTopic[it.q.s].ok++; }
+      else missed.push(it);
+    }
+    const pct = Math.round(score / exam.items.length * 100);
+    const pass = score >= 40;
+    const verdict = score >= 45
+      ? 'Strong Pass (Exam Ready)'
+      : pass
+        ? 'Passed (Keep drilling to 45+/50)'
+        : 'Did Not Pass Yet (Review Misses Below)';
+
+    const topicRows = TOPICS.map((name, i) => {
+      const t = byTopic[i];
+      const p = t.total ? Math.round(t.ok / t.total * 100) : 0;
+      return `<div class="topic-row">
+        <div>
+          <div class="topic-name">${esc(name)}</div>
+          <div class="topic-meta"><span>${t.ok} / ${t.total} (${p}%)</span></div>
+        </div>
+        <button class="btn quiet sm" data-drill-topic="${i}" type="button">Drill</button>
+      </div>`;
+    }).join('');
+
+    const missedHtml = missed.length
+      ? `<div class="card">
+          <div class="label">Missed Questions (${missed.length})</div>
+          <div>${missed.map(it => {
+            const yourTxt = it.picked === null ? 'Not answered' : it.q.choices[it.order[it.picked]];
+            const rightTxt = it.q.choices[it.q.a];
+            return `<div class="rev-item">
+              <div class="rev-q">Q${it.q.id}. ${esc(it.q.q)}</div>
+              <div class="rev-bad">Your answer: ${esc(yourTxt)}</div>
+              <div class="rev-ok">Correct: ${esc(rightTxt)}</div>
+              <div class="note">${esc(it.q.exp)}</div>
+            </div>`;
+          }).join('')}</div>
+        </div>`
+      : `<div class="card"><div class="verdict pass">Perfect 50/50!</div><p class="note">Zero missed questions on this exam.</p></div>`;
+
+    box.innerHTML = `
+      <div class="sheet">
+        <div class="label">Exam Result</div>
+        <div class="verdict ${pass ? 'pass' : 'fail'}">${score} / 50 (${pct}%) · ${verdict}</div>
+        <div class="actions">
+          <button class="btn primary" id="e-retry" type="button">Take New 50-Q Exam</button>
+          ${missed.length ? '<button class="btn miss" id="e-drill-miss" type="button">Drill Missed Questions</button>' : ''}
+        </div>
+      </div>
+      <div class="topic-list">${topicRows}</div>
+      ${missedHtml}
+    `;
+    document.getElementById('e-retry').onclick = startExam;
+    const dm = document.getElementById('e-drill-miss');
+    if (dm) dm.onclick = () => {
+      document.getElementById('f-mode').value = 'missed';
+      document.getElementById('f-topic').value = 'all';
+      switchTab('practice');
+      pickNextQuestion();
+    };
+    box.querySelectorAll('[data-drill-topic]').forEach(b => {
+      b.onclick = () => {
+        document.getElementById('f-mode').value = 'all';
+        document.getElementById('f-topic').value = b.dataset.drillTopic;
+        switchTab('practice');
+        pickNextQuestion();
+      };
+    });
+    return;
+  }
+
+  // Active exam view
+  const it = exam.items[exam.idx];
+  const answered = it.picked !== null;
+  const correctPos = it.order.indexOf(it.q.a);
+  let rightSoFar = 0, wrongSoFar = 0;
+  for (const x of exam.items) {
+    if (x.picked === null) continue;
+    if (x.order[x.picked] === x.q.a) rightSoFar++;
+    else wrongSoFar++;
+  }
+
+  const choicesHtml = it.order.map((origIdx, pos) => {
+    let cls = 'choice';
+    if (answered) {
+      if (pos === correctPos) cls += ' correct';
+      else if (pos === it.picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return `<button class="${cls}" data-epos="${pos}" ${answered ? 'disabled' : ''} type="button">
+      <span class="key">${LETTERS[pos]}</span>
+      <span>${esc(it.q.choices[origIdx])}</span>
+    </button>`;
+  }).join('');
+
+  const statusTag = rightSoFar >= 40
+    ? '<span class="trap-badge" style="background:var(--good-bg);color:var(--good)">40+ Reached (Passing!)</span>'
+    : wrongSoFar >= 11
+      ? '<span class="trap-badge" style="background:var(--miss-bg);color:var(--miss)">11+ Misses (Real Test Stops Here)</span>'
+      : '';
+
+  box.innerHTML = `
+    <div class="tally">
+      <div><span class="label">Question</span><b>${exam.idx + 1} / 50</b></div>
+      <div class="c-good"><span class="label">Correct (40)</span><b>${rightSoFar}</b></div>
+      <div class="c-miss"><span class="label">Missed (11)</span><b>${wrongSoFar}</b></div>
+      <div><span class="label">Time Left</span><b id="exam-timer" class="${exam.secsLeft <= 300 ? 'low' : ''}">${fmtClock(exam.secsLeft)}</b></div>
+    </div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="head-tags">
+          <span class="label">${esc(TOPICS[it.q.s])}</span>
+          ${statusTag}
+        </div>
+        <button class="btn quiet sm" id="e-end" type="button">Finish &amp; Score</button>
+      </div>
+      ${renderSvgBox(it.q.svg)}
+      <div class="q">${esc(it.q.q)}</div>
+      <div class="choices">${choicesHtml}</div>
+      ${answered ? `
+        <div class="feedback ${it.picked === correctPos ? 'good' : 'miss'}">
+          <div class="fb-head">${it.picked === correctPos ? 'Correct' : 'Missed: correct answer is ' + LETTERS[correctPos]}</div>
+          <div>${esc(it.q.exp)}</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="e-next" type="button">${exam.idx < exam.items.length - 1 ? 'Next question &rarr;' : 'See Final Score'}</button>
+        </div>` : ''}
+    </div>
+  `;
+
+  box.querySelectorAll('.choice').forEach(btn => {
+    btn.onclick = () => {
+      if (it.picked !== null) return;
+      it.picked = Number(btn.dataset.epos);
+      renderExam();
+    };
+  });
+  const en = document.getElementById('e-next');
+  if (en) en.onclick = () => {
+    if (exam.idx < exam.items.length - 1) { exam.idx++; renderExam(); }
+    else finishExam();
+  };
+  document.getElementById('e-end').onclick = () => {
+    if (confirm('End this exam now and see your score?')) finishExam();
+  };
+}
+
+// ---------- SIGNS GALLERY ----------
+const SIGN_CATS = ['All', 'Regulatory', 'Warning', 'Signals & Rail', 'Pavement Markings'];
+
+function renderSigns() {
+  const catBar = document.getElementById('sign-cats');
+  catBar.innerHTML = SIGN_CATS.map(c =>
+    `<button type="button" data-scat="${esc(c)}" aria-pressed="${signCat === c}">${esc(c)}</button>`
+  ).join('');
+  catBar.querySelectorAll('button').forEach(b => {
+    b.onclick = () => { signCat = b.dataset.scat; renderSigns(); };
+  });
+
+  const qToggle = document.getElementById('sign-quiz-toggle');
+  qToggle.textContent = `Flashcard mode: ${signQuiz ? 'ON' : 'OFF'}`;
+  qToggle.classList.toggle('primary', signQuiz);
+
+  const list = signCat === 'All' ? SIGNS : SIGNS.filter(s => s.cat === signCat);
+  const grid = document.getElementById('sign-grid');
+  grid.innerHTML = list.map(s => {
+    const hidden = signQuiz && !signRevealed.has(s.id);
+    return `<div class="sign-card ${signQuiz ? 'quiz-card' : ''}" data-sid="${s.id}" ${signQuiz ? 'tabindex="0" role="button"' : ''}>
+      <div class="art">${SVGS[s.id] || ''}</div>
+      ${hidden
+        ? `<div class="tap-reveal">Tap to reveal meaning</div>`
+        : `<div class="smeta">${esc(s.cat)} · FL Handbook ${esc(s.hb)}</div>
+           <div class="sname">${esc(s.name)}</div>
+           <div class="srule">${esc(s.rule)}</div>`}
+    </div>`;
+  }).join('');
+
+  if (signQuiz) {
+    grid.querySelectorAll('.sign-card').forEach(card => {
+      const toggle = () => {
+        const id = card.dataset.sid;
+        if (signRevealed.has(id)) signRevealed.delete(id);
+        else signRevealed.add(id);
+        renderSigns();
+      };
+      card.onclick = toggle;
+      card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    });
+  }
+}
+
+// ---------- MASTERY & SETTINGS ----------
+function renderMastery() {
+  const c = countsFor(QUESTIONS);
+  const passExams = S.exams.filter(e => e.score >= 44).length;
+  const anyPass = S.exams.filter(e => e.pass).length;
+  const ready = c.seen === c.total && c.mastered >= 85 && c.missed <= 3 && anyPass >= 2;
+
+  const crits = [
+    { done: c.seen === c.total, text: `All 100 questions seen (${c.seen}/100)` },
+    { done: c.mastered >= 85, text: `At least 85 questions mastered (${c.mastered}/100; 2 correct in a row)` },
+    { done: c.missed <= 3 && c.seen >= 50, text: `3 or fewer active misses (${c.missed} missed)` },
+    { done: passExams >= 2 || anyPass >= 2, text: `At least 2 passing 50-Q mock exams (${anyPass} passed; ${passExams} at 44+/50)` },
+  ];
+
+  const topicRows = TOPICS.map((name, idx) => {
+    const tq = QUESTIONS.filter(q => q.s === idx);
+    const tc = countsFor(tq);
+    return `<div class="topic-row">
+      <div>
+        <div class="topic-name">${esc(name)}</div>
+        <div class="topic-meta">
+          <span>${tc.mastered}/${tc.total} mastered</span>
+          <span>${tc.missed} missed</span>
+          <span>${tc.unseen} new</span>
+        </div>
+        <div class="topic-bar">
+          <span style="width:${tc.mastered / tc.total * 100}%;background:var(--good)"></span>
+          <span style="width:${tc.learning / tc.total * 100}%;background:#d4941e"></span>
+          <span style="width:${tc.missed / tc.total * 100}%;background:var(--miss)"></span>
+        </div>
+      </div>
+      <button class="btn quiet sm" data-mtopic="${idx}" type="button">Drill</button>
+    </div>`;
+  }).join('');
+
+  const box = document.getElementById('mastery-body');
+  box.innerHTML = `
+    <div class="tally">
+      <button class="c-good" id="m-k" type="button"><span class="label">Mastered</span><b>${c.mastered}</b></button>
+      <button class="c-mark" id="m-l" type="button"><span class="label">Learning</span><b>${c.learning}</b></button>
+      <button class="c-miss" id="m-m" type="button"><span class="label">Missed</span><b>${c.missed}</b></button>
+      <button id="m-n" type="button"><span class="label">New</span><b>${c.unseen}</b></button>
+    </div>
+
+    <div class="card">
+      <div class="label">Exam Readiness Check</div>
+      <div class="verdict ${ready ? 'pass' : 'mid'}">${ready ? 'Ready for the Florida Class E Exam' : 'In Progress · Keep Drilling'}</div>
+      <ul class="criteria">
+        ${crits.map(k => `<li><span class="crit-mark ${k.done ? 'done' : 'todo'}">${k.done ? 'OK' : '..'}</span><span>${esc(k.text)}</span></li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="topic-list">${topicRows}</div>
+
+    <div class="card">
+      <div class="label">Display &amp; Progress Backup</div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px">Theme
+          <select id="set-theme">
+            <option value="auto" ${S.theme === 'auto' ? 'selected' : ''}>System default</option>
+            <option value="light" ${S.theme === 'light' ? 'selected' : ''}>Light</option>
+            <option value="dark" ${S.theme === 'dark' ? 'selected' : ''}>Dark</option>
+          </select>
+        </label>
+        <button class="btn quiet sm" id="set-export" type="button">Download backup JSON</button>
+        <button class="btn quiet sm" id="set-import" type="button">Restore backup</button>
+        <input type="file" id="set-file" accept=".json" hidden>
+        <button class="btn miss sm" id="set-reset" type="button">Reset all progress</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('m-m').onclick = () => {
+    document.getElementById('f-mode').value = 'missed';
+    document.getElementById('f-topic').value = 'all';
+    switchTab('practice'); pickNextQuestion();
+  };
+  document.getElementById('m-n').onclick = () => {
+    document.getElementById('f-mode').value = 'new';
+    document.getElementById('f-topic').value = 'all';
+    switchTab('practice'); pickNextQuestion();
+  };
+  document.getElementById('m-l').onclick = () => {
+    document.getElementById('f-mode').value = 'unmastered';
+    document.getElementById('f-topic').value = 'all';
+    switchTab('practice'); pickNextQuestion();
+  };
+  document.getElementById('m-k').onclick = () => {
+    document.getElementById('f-mode').value = 'all';
+    document.getElementById('f-topic').value = 'all';
+    switchTab('practice'); pickNextQuestion();
+  };
+  box.querySelectorAll('[data-mtopic]').forEach(b => {
+    b.onclick = () => {
+      document.getElementById('f-mode').value = 'all';
+      document.getElementById('f-topic').value = b.dataset.mtopic;
+      switchTab('practice'); pickNextQuestion();
+    };
+  });
+
+  document.getElementById('set-theme').onchange = e => {
+    S.theme = e.target.value;
+    applyTheme();
+    saveState();
+  };
+  document.getElementById('set-export').onclick = () => {
+    const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'fl-class-e-progress.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const fileIn = document.getElementById('set-file');
+  document.getElementById('set-import').onclick = () => fileIn.click();
+  fileIn.onchange = async () => {
+    const f = fileIn.files[0];
+    if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d || typeof d.prog !== 'object') throw new Error('Invalid backup');
+      S = { v: 1, theme: d.theme || 'auto', prog: d.prog, exams: Array.isArray(d.exams) ? d.exams : [] };
+      applyTheme();
+      saveState();
+      renderMastery();
+      updateProgressBar();
+      alert('Progress restored.');
+    } catch (err) {
+      alert('Could not read that backup file.');
+    }
+    fileIn.value = '';
+  };
+  document.getElementById('set-reset').onclick = () => {
+    if (!confirm('Reset all practice mastery and exam history on this device?')) return;
+    S = defaultState();
+    saveState();
+    renderMastery();
+    pickNextQuestion();
+  };
+}
+
+// ---------- NAVIGATION & KEYBOARD ----------
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  });
+  document.querySelectorAll('main > section.panel').forEach(sec => {
+    sec.hidden = sec.id !== 'p-' + tab;
+  });
+  if (tab === 'practice') renderPractice();
+  if (tab === 'exam') renderExam();
+  if (tab === 'signs') renderSigns();
+  if (tab === 'mastery') renderMastery();
+}
+
+function init() {
+  applyTheme();
+
+  // Populate topic filter
+  const sel = document.getElementById('f-topic');
+  sel.innerHTML = `<option value="all">All topics</option>` +
+    TOPICS.map((name, i) => `<option value="${i}">${esc(name)}</option>`).join('');
+
+  document.getElementById('f-mode').onchange = () => { recentIds = []; pickNextQuestion(); };
+  document.getElementById('f-topic').onchange = () => { recentIds = []; pickNextQuestion(); };
+
+  document.getElementById('sign-quiz-toggle').onclick = () => {
+    signQuiz = !signQuiz;
+    signRevealed.clear();
+    renderSigns();
+  };
+
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (activeTab === 'practice' && currentCard) {
+      if (!currentCard.answered && ['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        answerPractice(Number(e.key) - 1);
+      } else if (currentCard.answered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        pickNextQuestion();
+      }
+    } else if (activeTab === 'exam' && exam && !exam.done) {
+      const it = exam.items[exam.idx];
+      if (it.picked === null && ['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        it.picked = Number(e.key) - 1;
+        renderExam();
+      } else if (it.picked !== null && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        if (exam.idx < exam.items.length - 1) { exam.idx++; renderExam(); }
+        else finishExam();
+      }
+    }
+  });
+
+  const initialHash = (location.hash || '').replace(/^#/, '');
+  const validTabs = ['practice', 'exam', 'signs', 'cheat', 'mastery'];
+  switchTab(validTabs.includes(initialHash) ? initialHash : 'practice');
+  pickNextQuestion();
+}
+
+init();
+</script>
+</body>
+</html>
